@@ -1,0 +1,181 @@
+﻿@model ItjobCafeDashboard.Models.AppcastCPAModel
+
+<link rel="stylesheet" type="text/css" href="http://ajax.aspnetcdn.com/ajax/jquery.dataTables/1.9.0/css/jquery.dataTables.css">
+<link rel="stylesheet" type="text/css" href="http://ajax.aspnetcdn.com/ajax/jquery.dataTables/1.9.0/css/jquery.dataTables_themeroller.css">
+@*<script type="text/javascript" charset="utf8" src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.7.1.min.js"></script>
+<script type="text/javascript" charset="utf8" src="http://ajax.aspnetcdn.com/ajax/jquery.dataTables/1.9.0/jquery.dataTables.min.js"></script>*@
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/Datatable/Datatable.js"></script>
+@{
+    ViewBag.Title = "AppcastCpa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    <title>Vendor Grid</title>
+</head>
+<body>
+    @Html.AntiForgeryToken()
+    <div class="container">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <div style="text-align:center"> <h3 class="panel-title">AppCast CPA Jobs</h3></div>
+            </div>
+            <div>
+
+                <div class="container">
+
+                    <div class="col-xs-2">
+                        <b>Filter By</b>
+                        @Html.DropDownList("SelectedItem", Model.filters, "--- Search ---", new { @class = "form-control", @id = "SearchItemID" })
+
+                        @Html.ValidationMessage("searchItem", "", new { @class = "text-danger" })
+
+                    </div>
+                    <div class="col-xs-2">
+                        <label>
+                            <b>Search Word</b>
+                            <input type="text" name="search" id="searchKey" value=@Model.SearchKey class="form-control" placeholder="search" />
+                        </label>
+                    </div>
+
+                    <label> </label><br />
+                    <div class="col-xs-2">
+                        <button type="button" id="searchbutton" value="Search" class="btn btn-primary btn-group-sm" onclick="SearchFilters();">Search</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+        <table id="grid" class="display" style="width:100%">
+            <thead>
+                <tr>
+
+                    <th>JobTitle</th>
+                    <th>Company</th>
+                    @*<th>City</th>
+                    <th>State</th>
+                    <th>Zip</th>
+                    <th>CPA</th>
+                    <th>Actions </th>*@
+</thead>
+        </table>
+        @*<div id="grid"> </div>*@
+    </div>
+</body>
+
+<script>
+
+    function SearchFilters() {
+
+
+        //var id = $("#SearchItemID option:selected").val();
+        //var sefValues = $("#SEFID option:selected").val();
+        //var vselect = $("#VANSID option:selected").val();
+        //var key = $('#searchKey').val();
+        //setValues(id, key, sefValues, vselect);
+        //if (key != "" || vselect != "" || sefValues != "") {
+        //    if (key != "") {
+        //        if (id == "") {
+        //            alert("Please select filter by");
+        //            return;
+        //        }
+        //        else {
+        //            var parameters = { filter: id, filterValue: key, sef: sefValues, vehicles: vselect };
+        //            gridLoad(parameters);
+        //            $("#Name").val(JSON.stringify(parameters));
+        //        }
+        //    }
+        //    else {
+        //        var parameters = { filter: id, filterValue: key, sef: sefValues, vehicles: vselect };
+        //        gridLoad(parameters);
+        //        $("#Name").val(JSON.stringify(parameters));
+        //    }
+
+        //}
+        //else {
+        //    alert("Please select a filter by and enter search word");
+        //    $("#grid").data("kendoGrid").dataSource.data([]);
+
+        //}
+
+
+        //string sef, string vehicles
+
+
+        //  GetCurrentState();
+
+        gridLoad({});
+    }
+
+
+
+
+
+    function gridLoad(parameters) {
+
+        $.noConflict();
+
+        $('#grid').DataTable({
+            "bLengthChange": false,
+            "searching": false,
+            "paging": true,
+            "ordering": true,
+            "stateSave": true,
+            "bDestroy": true,
+            // "orderMulti": false,
+            "serverSide": false,
+            "Processing": false,
+            //  "order": [[1, 'asc']],
+            "columnDefs": [
+                { "width": "35%", "targets": [0] },
+                /*{
+                   'targets': [6],
+                    'orderable': false,
+                }*/
+            ],
+
+            "ajax": {
+
+                "url": "../LogAnalysis/GetJobs",
+                "type": "POST",
+                data: parameters
+
+            },
+            "columns": [
+                //{ render: function (data, type, row) { return getURL(row.RefId, row.RefId, row.RefId); } },
+               // { render: function (data, type, row) { return getURL(row.VendorId, row.CompanyName, row.CompanyName); } },
+                { render: function (data, type, row) { return getURL(row.ID, row.City, row.City); } },
+                //{ render: function (data, type, row) { return getURL(row.ID, row.State, row.State); } },
+                //{ render: function (data, type, row) { return getURL(row.ID, row.Zip, row.Zip); } },
+               //{ render: function (data, type, row) { return getURL(row.VendorId, row.PrimaryNIGPCode, row.PrimaryNIGPCode); } },
+                // { render: function (data, type, row) { return getURL(row.RefId, row.Status, row.Status); } },
+                {
+                    mRender: function (data, type, row) {
+                        return '<input type="button" class="btn btn-primary btn-sm" value="View Details" title="View job Details" onClick="viewAction(\'' + row.ID + '\')" />';
+
+                    }
+                }
+
+
+
+            ]
+        });
+    }
+
+
+    function viewAction(id) {
+        window.location.href = "/Forecasts/view/" + id;
+    }
+    function getURL(id, name) {
+
+        if (Boolean(name))//(name != 'null')
+            return '<a style="color: #000;font-size:1.25rem;" href="/Forecasts/view/' + id + '">' + name + '</a>';
+        else
+            return '<a style="color: #000;font-size:1.25rem;" href="/Forecasts/view/' + id + '"> -- </a>';
+
+    }
+
+</script>

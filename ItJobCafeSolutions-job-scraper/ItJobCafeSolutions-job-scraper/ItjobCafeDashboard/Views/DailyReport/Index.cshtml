@@ -1,0 +1,188 @@
+﻿
+@model ItjobCafeDashboard.Models.MyViewModel
+<div class="container">
+    <div class="row">
+
+    </div>
+
+    <div class="row">
+        <div class="table">
+            <table>
+                <tr><td> </td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="row">
+        @using (Html.BeginForm())
+        {
+            <table>
+                <tr><td colspan="5"> <h2> Daily Report -2025 </h2></td></tr>
+                <tr><td> @Html.LabelFor(m => m.SelectedValue) </td> <td>  @Html.DropDownListFor(m => m.SelectedValue, Model.Options, "Select an option", new { @class = "form-control" }) </td><td> @Html.LabelFor(m => m.SelectedSource) </td> <td>  @Html.DropDownListFor(m => m.SelectedSource, Model.Sources, "Select Source", new { @class = "form-control" }) </td> <td> <button type="submit" class="search-button">Submit</button></td></tr>
+
+
+                <tr>
+
+
+                    <td colspan="5">
+
+                        <table border="0">
+                            <tr>   <td> Date </td><td> Feed </td> <td> Unique </td> <td> Expiry </td><td> Duplicate </td> <td> Bot </td></tr>
+                           
+                            @foreach (var item in Model.OptionsList)
+                            {
+                                string feed = string.Empty;
+
+                                if (item.Feed == "34")
+                                {
+                                    feed = "JobGet";
+                                }
+                                else if (item.Feed == "35")
+                                {
+                                    feed = "JobGet-V2";
+                                }
+                                else if (item.Feed == "9")
+                                {
+                                    feed = "Pandalogic-CPC";
+                                }
+                                else if (item.Feed == "8")
+                                {
+                                    feed = "JobTarget";
+                                }
+                                else if (item.Feed == "51")
+                                {
+                                    feed = "Radancy";
+                                }
+                                else if (item.Feed == "50")
+                                {
+                                    feed = "Indeed";
+                                }
+                               
+
+                                <tr>
+
+                                    <td>@item.TransDate.ToShortDateString() </td>
+
+                                    <td>@feed
+                                    
+                                    </td>
+
+                                    <td>@item.Clicks </td>
+
+                                    <td>@item.Exp </td>
+
+                                    <td>@item.Duplicate </td>
+                                    <td>@item.Bot </td>
+                                </tr>
+
+                            }
+                        </table>
+                    </td>
+                </tr>
+
+
+
+
+
+            </table>
+
+
+
+
+        }
+    </div>
+    
+</div>
+        <style>
+            table {
+                border-spacing: 0;
+                width: 100%;
+            }
+
+            td + td {
+                border-left: 1px solid #000;
+            }
+
+            td, th {
+                border-bottom: 1px solid #000;
+                background: #fff;
+                color: #0056b3;
+                padding: 10px 25px;
+            }
+
+            td1 {
+                border-bottom: 1px solid #000;
+                background: #fff;
+                color: #0056b3;
+                padding: 10px 25px;
+            }
+            th {
+                height: 0;
+                line-height: 0;
+                padding-top: 0;
+                padding-bottom: 0;
+              
+                border: none;
+                white-space: nowrap;
+            }
+
+                th div {
+                    position: absolute;
+                    background: transparent;
+                   
+                    padding: 9px 25px;
+                    top: 0;
+                    margin-left: -25px;
+                    line-height: normal;
+                    border-left: 1px solid #800;
+                }
+
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+            }
+
+            .container1 {
+                max-width: 600px;
+                margin: 50px auto;
+                padding: 20px;
+                background-color: #fff;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+            }
+
+            h1 {
+                text-align: center;
+                color: #333;
+            }
+
+            form {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .search-box {
+                width: 70%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 16px;
+            }
+
+            .search-button {
+                padding: 10px 20px;
+                margin-left: 10px;
+                border: none;
+                border-radius: 4px;
+                background-color: #007BFF;
+                color: #fff;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+                .search-button:hover {
+                    background-color: #0056b3;
+                }
+        </style>

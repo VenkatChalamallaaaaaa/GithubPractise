@@ -1,0 +1,47 @@
+﻿@model ItjobCafeApp.Models.ReportModel
+
+@{
+    ViewBag.Title = "Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="panel-heading text-center">  <h3>Daily Report</h3> </div>
+
+    <div class="row header1">
+
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td>
+                       Uplode date
+                    </td>
+                    <td>
+                       uploader
+                    </td>
+                    <td>
+                       Count
+                    </td>
+                </tr>
+                @foreach (var item in Model.reportlist)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.UploadDate)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Uploader)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.count)
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        
+
+    </div>
+</div>
+

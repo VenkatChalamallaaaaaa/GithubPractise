@@ -1,0 +1,59 @@
+﻿@model ItjobCafeDashboard.Models.DiceTrackModel
+
+@{
+    ViewBag.Title = "EditDiceTracker";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap.min.js"></script>
+
+
+
+@*@{ Html.RenderPartial("_messages", "Account"); }*@
+
+@using (Html.BeginForm("EditDiceTracker", "AlertManagement", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="j4aform">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <div style="text-align:center"> <h2 class="panel-title   text-center"><b>Update New Job</b></h2></div>
+            </div>
+
+        </div>
+
+        <div class="panel-body panel">
+
+            @Html.ValidationSummary("", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.JobId, new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.JobId, new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.UploadBy, new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("UploadBy", Model.Users, new { @class = "col-md-8 form-control", data_placeholder = "Select User" })
+                    @Html.ValidationMessageFor(model => model.UploadBy, "", new { @class = "text-danger" })
+                </div>
+                @Html.HiddenFor(m => m.SNo, new { @class = "form-control" })
+            </div>
+
+            <div class="panel panel-footer">
+                <div class="panel-heading">
+                    <h2 class="panel-title   text-right"><input type="submit" value="Upadate" class="btn btn-primary btn-sm" /></h2>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+}
+
+
+

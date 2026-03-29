@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+
+   
+    <body>
+
+
+        <p>
+            namespace Jobs4all
+            {
+            public class Employer
+            {
+            private IEmployerRepository _IEmployerRepository;
+
+            public Employer(IEmployerRepository repo)
+            {
+            _IEmployerRepository = repo;
+            }
+
+            public  List<Employer>
+                GetEmployers()
+                {
+                return _IEmployerRepository.getEmployers();
+                }
+
+                public bool AddEmployer(Employer emp)
+                {
+                return _IEmployerRepository.Add(emp);
+                }
+
+                public static void sendEmail(string sTitle, string AddressTo, string fromAddress, string messagebody, bool htmlMode = false)
+                {
+
+                if (!string.IsNullOrEmpty(fromAddress))
+                {
+                MailMessage message = new MailMessage(fromAddress, AddressTo, sTitle, messagebody);
+                message.IsBodyHtml = true;
+                SmtpClient smtp = new SmtpClient();
+                smtp.Send(message);
+                }
+                }
+
+                }
+                }
+
+        </p>
+  
+
+
+</body>
+</html>

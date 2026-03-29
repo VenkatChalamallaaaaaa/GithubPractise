@@ -1,0 +1,207 @@
+﻿@model Jobs4AllApp.Models.Jobs.JobSearchModel
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<script src="~/Scripts/dirPagination.js"></script>
+<script src="~/NgScripts/JobSearch/jobs.js"></script>
+@Html.Partial("_AdsVertical")
+<br />
+<div ng-app="myApp" ng-controller="categoryCtrl" data-ng-init="init('@Model.keywords','@Model.Location','@Model.ClickType')">
+    <div>
+        <ol class="breadcrumb ml-5">
+            <li><a href="https://www.jobs4all.us">Home</a></li>
+            <li>Jobs</li>
+
+        </ol>
+    </div>
+    <div class="row">
+        <div class="search-box">
+
+            <div class="col-lg-2">
+                <div class="RightKey"> Keywords </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="text-left align-content-lg-end">
+                    <input class="form-control input-lg " placeholder="Job Title, Company.." name="Title" ng-model="KeyWord" id="SearchId" type="text">
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div class="RightKey">Location </div>
+            </div>
+            <div class="col-lg-3">
+                <select name="states" ng-model="stateSelect" class="form-control input-lg">
+
+                    <option value=""> Select State </option>
+
+                    <option ng-repeat="option in States" value="{{option.abbreviation}}">{{option.name}}</option>
+
+                </select>
+                @*<input class="form-control input-lg" placeholder="City, State, Zip " name="Location" ng-model="Location" id="Location" type="text">*@
+
+            </div>
+            <div class="col-lg-2">
+
+                <button class="btn btn-default input-lg btn-primary" style=" margin :5px" type="button" id="searchbutton" ng-click="GetJobs(KeyWord,Location)"> Search <i class="glyphicon glyphicon-search"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-lg-2">
+            <div class="formRight1">
+
+                <button class="accordion">SORT BY</button>
+                <div class="panel">
+                    <select name="selDate" class="search_categories" ng-model="SortOrderModel" ng-change="SetSortOrder()">
+                        <option value="0" selected>Date</option>
+                        <option value="1">Relevant</option>
+                    </select>
+                </div>
+
+                <button class="accordion">Companies</button>
+                <div class="panel">
+                    <table>
+                        <tr ng-repeat="value in data | unique:'Company'">
+                            <td> <a href="" ng-click="GetCompany(value.Company)"> <span class="Company">{{ value.Company }} </span></a> </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <button class="accordion">States</button>
+                <div class="panel">
+                    <table>
+                        <tr ng-repeat="value in data | unique:'State'">
+                            <td> <a href="" ng-click="GetState(value.State)"> <span class="Company">{{ value.State }} </span></a> </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <button class="accordion">Cities</button>
+                <div class="panel">
+                    <table>
+                        <tr ng-repeat="value in data | unique1:StateFilter">
+                            <td> <a href="" ng-click="GetCity(value.City)"> <span class="Company">{{ value.City }} </span></a> </td>
+
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div ng-show="AlertInfo">
+                <div class="alert alert-warning" ng-show="AlertInfo">
+
+                    <div class="text-center">
+                        <h4> Sorry, we were unable to find any results that matched your search. </h4>
+                    </div>
+
+                </div>
+
+                <h4>  Suggestions for improving your search</h4>
+                <ul class="inline">
+                    <li> Check your spelling:</li>
+                    <li> Check near cities</li>
+                    <li> <a href="../Jobsearch/jobs">Search all jobs</a></li>
+
+                </ul>
+
+
+
+            </div>
+            <div class="spinner" ng-show="loading">
+                <img src="~/Images/tenor.gif" /> <h3> Loading Latest Jobs............... </h3>
+            </div>
+            <table class="table table-hover">
+                <tbody>
+
+                    <tr dir-paginate="value in data | SearchFilter:this| orderBy:SortbyField|itemsPerPage: 5 ">
+                        <td>
+                            <div class="row">
+                                <div class="col-lg-12 col-xs-12">
+                                    <h3>    <span class="Title"> <a href="" ng-click="JobTrack(value.ID,value.Url)"> {{ value.Title }}   </a></span> </h3>
+
+                                </div>
+
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4 col-xs-4">
+                                    <span class="Company">{{ value.Company }} </span>
+                                </div>
+                                <div class="col-lg-3 col-xs-3">
+                                    <span class="Company">{{ value.City }} </span>
+                                </div>
+                                <div class="col-lg-3 col-xs-3">
+                                    <span class="Company">{{ value.State }} </span>
+                                </div>
+
+                                <div class="col-lg-2 col-xs-2">
+                                    <span class="postedOn"> ~  {{ value.PostedOn }} </span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12 col-xs-12">
+                                    <span class="Des"> {{ value.BriefInfo }} </span>
+                                    <span class="Des">   <a href="" ng-click="JobTrack(value.ID,value.Url)">  ..Read more </a></span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="text-center">
+                <dir-pagination-controls boundary-links="true"
+                                         direction-links="true">
+                </dir-pagination-controls>
+            </div>
+
+        </div>
+        <div class="col-lg-2">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+            <!-- Vertical-ad-J4A-300x600 -->
+            <ins class="adsbygoogle"
+                 style="display:inline-block;width:300px;height:600px"
+                 data-ad-client="ca-pub-4155804850319815"
+                 data-ad-slot="5736210783"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+    </div>
+
+</div>
+<div class="row"><br /> <hr /></div>
+
+
+<script>
+
+    var acc = document.getElementsByClassName("accordion");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function () {
+            /* Toggle between adding and removing the "active" class,
+            to highlight the button that controls the panel */
+            this.classList.toggle("active");
+
+            /* Toggle between hiding and showing the active panel */
+            var panel = this.nextElementSibling;
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+            } else {
+                panel.style.display = "block";
+            }
+        });
+    }
+</script>
+
+
+
+
+
+

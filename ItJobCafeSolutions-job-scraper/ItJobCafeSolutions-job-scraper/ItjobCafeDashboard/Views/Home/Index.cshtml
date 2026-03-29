@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html ng-app="DashboardApp">
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/NgScripts/Dashboard/AppModule.js"></script>
+    <script src="~/NgScripts/Dashboard/Controller.js"></script>
+    <script src="~/NgScripts/Dashboard/Service.js"></script>
+
+</head>
+<body ng-controller="DashboardCtl">
+    
+    <div class="container">
+        <h2>Current Jobs Detail</h2>
+
+        <hr />
+        <div class="col-lg-8">
+
+           
+            <div>
+                <table class="table table-striped w-auto">
+                    <tr>
+                        <th scope="row">
+                            Source Name
+                        </th>
+                        <th>
+                            <b>  Active Jobs </b>
+                        </th>
+                        <th>
+                            New Jobs
+                        </th>
+                        <th>
+                            Expired>24(Hr)
+                        </th>
+                        <th>
+                            Expired<24(Hr)
+                        </th>
+                    </tr>
+                    <tr ng-repeat="emp in employees" class="table-info">
+
+                        <td> <a href="" ng-click="GetJobStats(emp.SourceId,emp.Source)"> <span class="Company">{{emp.Source }} </span></a> </td>
+
+                        <td>
+                            <b> <span class="green">  {{emp.PreActive}} </span> </b>
+
+                        </td>
+                        <td>
+                            <span class="orange"> {{emp.CurrentAtive}} </span>
+                        </td>
+
+                        <td>
+                            <span class="red">{{emp.PreExp}} </span>
+                        </td>
+                        <td>
+                            <span class="red"> {{emp.CurrentExp}} </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div>
+
+
+                <div><span class="Company"> {{ Title}} </span>  </div>
+                <table class="table table-bordered alert-warning w-auto">
+
+                    <tr>
+                        <th scope="row">
+                            CPC/CPA
+                        </th>
+                        <th>
+                            <b> No Jobs </b>
+                        </th>
+
+                    </tr>
+                    <tr ng-repeat="d1 in data" class="table-info">
+
+                        <td>  <span class="Company">{{d1.Range }} </span> </td>
+
+                        <td>
+                            <b> <span class="green">  {{d1.Total}} </span> </b>
+
+                        </td>
+
+
+
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+  <style>
+      .green {
+          font-size:14px;
+          color:#0026ff
+      }
+
+      .orange {
+          font-size: 14px;
+          color: #ff6a00
+      }
+
+      .red {
+          font-size: 14px;
+          color: #ff006e
+      }
+
+      .Company {
+          font-size: 16px;
+          color: #0094ff
+      }
+
+  </style>
+
+
+</body>
+</html>
+
+
+

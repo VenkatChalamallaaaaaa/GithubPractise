@@ -1,0 +1,220 @@
+﻿@model ItjobCafeApp.Models.JobMaster
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Register";
+}
+
+@*@{ Html.RenderPartial("_messages", "Account"); }*@
+
+@using (Html.BeginForm("JobPost", "SoftPro", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="container">
+   
+        <div class="j4aform">
+
+            <div class="panel-default">
+
+                <div class="table table-bordered alert-primary">
+                    <div style="text-align:center"> <h3 class="text-center"><b>Job Posting</b></h3></div>
+                </div>
+
+
+            </div>
+
+            <div class="panel-body j4aform-background">
+
+                @*@Html.ValidationSummary("", new { @class = "text-danger" })*@
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.ID, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.ID, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.ID, "", new { @class = "text-danger" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Company, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.Company, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Company, "", new { @class = "text-danger" })
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Title, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.City, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.City, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+
+
+                @*<div class="form-group">
+            @Html.LabelFor(m => m.JobLocation, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.TextBoxFor(m => m.JobLocation, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.JobLocation, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+
+
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.State, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.State, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.State, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Zip, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-4">
+                        @Html.TextBoxFor(m => m.Zip, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Description, new { @class = "col-md-3 control-label" })
+                    <div class="col-md-8">
+
+
+                        @Html.Raw(Model.Description)
+
+                        @Html.HiddenFor(m => m.Description, new { @class = "form-control" })
+
+                        @*@Html.TextAreaFor(model => model.Description, 10, 40, htmlAttributes: new { style = "width: 100%; max-width: 100%;" })
+        @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })*@
+                    </div>
+                </div>
+
+
+
+                @*<div class="form-group">
+            @Html.LabelFor(m => m.CompanyLogo, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.TextBoxFor(m => m.CompanyLogo, new { @class = "form-control" })
+            </div>
+        </div>*@
+
+
+                @*<div class="form-group">
+            @Html.LabelFor(m => m.CompanyUrl, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.TextBoxFor(m => m.CompanyUrl, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CompanyUrl, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+                @*<div class="form-group">
+            @Html.LabelFor(m => m.HowToAply, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.RadioButtonFor(x => x.HowToAply, "Url", new { @class = "redio" }) Apply By Url
+                @Html.RadioButtonFor(x => x.HowToAply, "Email", new { @class = "redio" }) Apply By Email
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.EmailOrUrl, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.TextBoxFor(m => m.EmailOrUrl, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.EmailOrUrl, "", new { @class = "text-danger" })
+
+            </div>
+        </div>*@
+
+
+
+
+                @*<div class="form-group">
+            @Html.LabelFor(m => m.OtherInstructions, new { @class = "col-md-3 control-label" })
+            <div class="col-md-8">
+                @Html.TextAreaFor(model => model.OtherInstructions, 5, 20, htmlAttributes: new { style = "width: 100%; max-width: 100%;" })
+
+            </div>
+        </div>
+
+
+        @Html.HiddenFor(m => m.UserID, new { htmlAttributes = new { @class = "form-control" } })*@
+
+
+            </div>
+
+
+
+            <div class="panel-footer vcenter top30">
+
+                <h2 class="text-right top30"> <input type="submit" value="Proceed To Direct Post" class="btn btn-primary btn-group-lg" /></h2>
+
+            </div>
+
+        </div>
+    </div>
+
+
+}
+
+<style>
+
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 800px;
+        /*border-top:#007aff 10px solid;
+                border-bottom :#007aff 5px solid;*/
+    }
+
+    .j4header {
+        background-color: #f8f8f8;
+        color: #0094ff;
+        padding-bottom: 5px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8
+    }
+
+    .redio {
+        margin: 2px;
+        width: 10px;
+        font: 500;
+    }
+</style>
+
+
+@*<script type="text/javascript">
+    if (typeof tinymce === 'undefined') {
+        document.write('<script src="@Url.Content("~/Scripts/tinymce/tinymce.js")" type="text/javascript"><\/script>');
+    }
+</script>*@
+
+
+@*<script type="text/javascript">
+    tinymce.init({
+          selector: 'textarea',
+
+            height: 300,
+
+            toolbar: " styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent "
+
+    });
+</script>*@
+

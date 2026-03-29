@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    <script src="~/Scripts/angular.js"></script>
+
+</head>
+<body ng-app="Myapp" ng-controller="JobsLogCtl">
+
+    <div class="text-center"> <h2><span class="header">Log Information - Company wise  click details </span> </h2></div>
+
+    <hr />
+    <br />
+    <div class="container">
+
+        <div class="col-md-2">
+            <input type="button" value="Previous Date" class="btn" ng-click="GetPreviousDay()" />
+        </div>
+        <div class="col-md-2">
+            <input type="button" value="Current Date" class="btn" ng-click="GetCurrentDay()">
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control headerField" ng-model="SelectedDate">
+
+        </div>
+        <div class="col-md-2">
+            <select id="UserSelector" class="form-control drp" ng-model="SelectedSource" ng-change="GetFilter()">
+                <option value="ALL">ALL</option>
+                <option ng-repeat="job in jobslog | orderBy:'JobBoard'" value="{{job.JobBoard }}">{{job.JobBoard }}</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="button" value="Search" class="btn" ng-click="GetSearchValues(SelectedDate)">
+        </div>
+        <div class="col-md-3">
+            <span class="TotalRevenue"> Projected($):    {{TotalRevenue| number:2 }} </span>
+        </div>
+    </div>
+    <br />
+    <div class="container">
+        <div class="col-lg-10">
+            <div ng-init="init()">
+                <table class="table table-striped w-auto">
+                    <tr>
+
+                        <th scope="row">
+                            Company Name
+                        </th>
+                        <th scope="row">
+                            Job Board
+                        </th>
+
+                        <th scope="row">
+                            Source
+                        </th>
+
+                        <th>
+                            <b>  Count </b>
+                        </th>
+
+                    </tr>
+                    <tr ng-repeat="emp in jobslog" class="table-info">
+
+
+
+                        <td>
+                            <b> <span class="green">  {{emp.Company}} </span> </b>
+
+                        </td>
+
+                        <td>
+                            <b> <span class="inbound2">  {{emp.JobBoard}} </span> </b>
+
+                        </td>
+
+                         <td>
+                            <b> <span class="Exp1">  {{emp.Source}} </span> </b>
+
+                        </td>
+
+                        <td>
+                           <span class="revtotal"> {{emp.Count}} </span>
+                        </td>
+                      
+                    </tr>
+                </table>
+            </div>
+        </div>
+        </div>
+
+</body>
+</html>
+
+
+<style>
+    .rtl {
+        direction: rtl;
+    }
+
+    .header {
+        font-size: 20px;
+        font-weight: 500;
+        color: #0e607a
+    }
+
+    .Exp1 {
+        color: #ff0000;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .Exp2 {
+        color: #ff0000;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .rev1 {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .rev2 {
+        color: #4800ff;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .margin {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+
+    .margin1 {
+        color: darkred;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .revtotal {
+        color: forestgreen;
+        font-size: 16px;
+        float: right;
+    }
+
+
+    .tableflow {
+        border-radius: 1px;
+        background: #f5e8e8;
+        padding: 20px;
+        width: 600px;
+        height: 100%;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    .tableflow2 {
+        border-radius: 1px;
+        background: #e6f1e8;
+        padding: 10px;
+        width: 90%;
+    }
+
+    .tableflow1 {
+        border-radius: 1px;
+        background: #f1edd6;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .tableflow3 {
+        border-radius: 1px;
+        background: #fbefae;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .inbound {
+        color: #4800ff;
+        font-size: 16px;
+    }
+
+    .inbound2 {
+        color: #4800ff;
+        font-size: 12px;
+    }
+
+    .header6 {
+        text-align: center;
+        background-color: #e1dee9;
+        font-size: 20px;
+        font-weight: 500;
+        color: #ff6a00
+    }
+
+    .btn {
+        width: 140px;
+        background-color: #0094ff;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .TotalRevenue {
+        font-size: 18px;
+        font-weight: 500;
+        color: #0094ff;
+        float: right;
+    }
+
+    .revene {
+        float: right;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .revene2 {
+        float: left;
+        color: #0094ff;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .source {
+        float: left;
+        color: darkred;
+        font-size: 15px;
+        font-weight: 500;
+        width: 80px;
+    }
+
+    .Actual {
+        float: left;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .Actual1 {
+        float: right;
+        color: #ff6a00;
+        font-size: 16px;
+        font-weight: 500
+    }
+</style>
+<script>
+
+    var app = angular.module("Myapp", []);
+    app.controller("JobsLogCtl", function ($scope, $http, $timeout) {
+
+
+        $scope.GetPreviousDay = function () {
+
+            var date = new Date();
+            var val = (date.getMonth() + 1) + "/" + (date.getDate() - 1) + "/" + date.getFullYear();
+            $scope.SelectedDate = val;
+            var jobsLog1 = $http.get("/LogAnalysis/GetPreviousLogDetails");
+            jobsLog1.then(function (jobs) {
+                $scope.jobslog = jobs.data;
+                var total = 0.0;
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+                });
+
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total + correction;
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+        $scope.GetCurrentDay = function () {
+            var date = new Date();
+            var val = (date.getMonth() + 1 + "/" + date.getDate() + "/" + date.getFullYear());
+            $scope.SelectedDate = val;
+
+            var jobsLog1 = $http.get("/LogAnalysis/GetCurrentLogDetails");
+            jobsLog1.then(function (jobs) {
+                $scope.jobslog = jobs.data;
+                var total = 0.0;
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+                });
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total+  correction;
+
+
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+    function GetSearchValues(day) {
+
+        var jobsLog1 = $http.get("/Home/GetCurrentSearchDetails?day=" + day);
+        jobsLog1.then(function (jobs) {
+            $scope.jobslog = jobs.data;
+            var total = 0.0;
+            angular.forEach($scope.jobslog, function (value, key) {
+                total = total + value.TotalRevenue;
+            });
+            $scope.TotalRevenue = total;
+            var correction = (total * 10) / 100;
+            $scope.MinRevenue = total - correction;
+            $scope.MaxRevenue = total + correction;
+
+        }, function () {
+            alert('Data not found');
+        });
+
+    }
+
+    $scope.GetSearchValues = function (value) {
+        GetSearchValues(value);
+    }
+    });
+
+    app.filter('unique', function () {
+        return function (arr, targetField) {
+
+            var values = [],
+                i,
+                l = arr.length,
+                results = [],
+                obj;
+
+            // Iterate over all objects in the array
+            // and collect all unique values
+            for (i = 0; i < arr.length; i++) {
+                obj = arr[i];
+
+                if (targetField == "ALL" || targetField === undefined) {
+                    results.push(obj);
+                }
+                else
+                    if (obj['JobBoard'] == targetField) {
+
+                        unique = true;
+                        if (unique) {
+                            results.push(obj);
+                        }
+                    }
+                //results.push(obj);
+            }
+            return results;
+        };
+    });
+
+</script>
+

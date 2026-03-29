@@ -1,0 +1,135 @@
+﻿@model Jobs4AllApp.Models.JobseekerRegistration
+
+@{
+    ViewBag.Title = "EditJsDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("EditJsDetails", "JobSeeker", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="j4aform">
+        <div class="table table-bordered alert-primary">
+            <div style="text-align:center"> <h4 class="text-center"><b>Edit Details </b></h4></div>
+        </div>
+        @TempData["message"];
+        <div class="panel-body  j4aform-background">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">               
+                <div class="col-md-6">
+                    @Html.HiddenFor(model => model.Userid, new { htmlAttributes = new { @class = "form-control" } })
+                  
+                </div>
+            </div>
+
+            <div class="form-group">
+                @*@Html.LabelFor(model => model.JobTitle, htmlAttributes: new { @class = "control-label col-md-2" })*@
+                @Html.Label("Desired Position  ", new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.EditorFor(model => model.JobTitle, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.JobTitle, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MobileNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.EditorFor(model => model.MobileNo, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.MobileNo, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.City, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.Label("State  ", new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.DropDownList("SelectedStateID", Model.StateList, new { @class = "ControlWidth form-control", @id = "StateId", data_placeholder = "Select State..." })                    
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Zip, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.EditorFor(model => model.Zip, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Type, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+
+                    @Html.DropDownList("Type", Model.JobCategories, new { @class = "ControlWidth form-control", data_placeholder = "Select JobType..." })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Education, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">                   
+                    @Html.DropDownList("Education", Model.EducationList, new { @class = "ControlWidth form-control", @id = "EduId", data_placeholder = "Select Education.." })
+                    @Html.ValidationMessageFor(model => model.Education, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Experience, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-3">
+                    @Html.TextBoxFor(model => model.Experience, new { @class = "form-control", @min = "1", @max = "100", @step = "1", @type = "number" })
+                    @Html.ValidationMessageFor(model => model.Experience, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-7">
+                    @Html.DropDownList("DurationType", Model.DurationList, new { @class = "col-md-4 form-control", data_placeholder = "Select Duration" })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.WorkAuthorization, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.DropDownList("WorkAuthorization", Model.WorkAuthorizationList, new { @class = "ControlWidth form-control", data_placeholder = "Select JobType..." })
+                    @Html.ValidationMessageFor(model => model.WorkAuthorization, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.PrimarySkills, htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-6">
+                    @Html.EditorFor(model => model.PrimarySkills, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.PrimarySkills, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <div class="panel-heading">
+                    <h2 class="text-center"><input type="submit" value="Update" class="btn btn-primary btn-group-lg" /></h2>
+                </div>
+            </div>
+        </div>
+        </div> 
+}
+
+<style>
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 1000px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8;
+    }
+</style>
+
+
+

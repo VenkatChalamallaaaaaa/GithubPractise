@@ -1,0 +1,434 @@
+﻿<script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.0.8/angular.js"></script>
+<script src="http://angular-ui.github.io/bootstrap/ui-bootstrap-tpls-0.6.0.js"></script>
+<link href="//netdna.bootstrapcdn.com/twitter-bootstrap/2.3.1/css/bootstrap-combined.min.css" rel="stylesheet">
+
+<div ng-app="plunker" >
+
+    <div  ng-controller="TypeaheadCtrl">
+        <pre>Model: {{selected| json}}</pre>
+        <input type="text" class="form-control input-lg" style="height:30px" ng-model="selected" typeahead="state.abbreviation as state.name for state in states | filter:$viewValue | limitTo:8" typeahead-input-formatter="formatLabel($model)">
+    </div>
+
+</div>
+<script>
+   
+    angular.module('plunker', ['ui.bootstrap']);
+    function TypeaheadCtrl($scope) {
+
+        $scope.selected = undefined;
+
+        $scope.formatLabel = function (model) {
+            for (var i = 0; i < $scope.states.length; i++) {
+                if (model === $scope.states[i].abbreviation) {
+                    return $scope.states[i].name;
+                }
+            }
+        }
+
+        $scope.states = [
+            {
+                name: "Alabama",
+                abbreviation: "AL"
+            },
+            {
+                name: "Alaska",
+                abbreviation: "AK"
+            },
+            {
+                name: "American Samoa",
+                abbreviation: "AS"
+            },
+            {
+                name: "Arizona",
+                abbreviation: "AZ"
+            },
+            {
+                name: "Arkansas",
+                abbreviation: "AR"
+            },
+            {
+                name: "California",
+                abbreviation: "CA"
+            },
+            {
+                name: "Colorado",
+                abbreviation: "CO"
+            },
+            {
+                name: "Connecticut",
+                abbreviation: "CT"
+            },
+            {
+                name: "Delaware",
+                abbreviation: "DE"
+            },
+            {
+                name: "District Of Columbia",
+                abbreviation: "DC"
+            },
+            {
+                name: "Federated States Of Micronesia",
+                abbreviation: "FM"
+            },
+            {
+                name: "Florida",
+                abbreviation: "FL"
+            },
+            {
+                name: "Georgia",
+                abbreviation: "GA"
+            },
+            {
+                name: "Guam",
+                abbreviation: "GU"
+            },
+            {
+                name: "Hawaii",
+                abbreviation: "HI"
+            },
+            {
+                name: "Idaho",
+                abbreviation: "ID"
+            },
+            {
+                name: "Illinois",
+                abbreviation: "IL"
+            },
+            {
+                name: "Indiana",
+                abbreviation: "IN"
+            },
+            {
+                name: "Iowa",
+                abbreviation: "IA"
+            },
+            {
+                name: "Kansas",
+                abbreviation: "KS"
+            },
+            {
+                name: "Kentucky",
+                abbreviation: "KY"
+            },
+            {
+                name: "Louisiana",
+                abbreviation: "LA"
+            },
+            {
+                name: "Maine",
+                abbreviation: "ME"
+            },
+            {
+                name: "Marshall Islands",
+                abbreviation: "MH"
+            },
+            {
+                name: "Maryland",
+                abbreviation: "MD"
+            },
+            {
+                name: "Massachusetts",
+                abbreviation: "MA"
+            },
+            {
+                name: "Michigan",
+                abbreviation: "MI"
+            },
+            {
+                name: "Minnesota",
+                abbreviation: "MN"
+            },
+            {
+                name: "Mississippi",
+                abbreviation: "MS"
+            },
+            {
+                name: "Missouri",
+                abbreviation: "MO"
+            },
+            {
+                name: "Montana",
+                abbreviation: "MT"
+            },
+            {
+                name: "Nebraska",
+                abbreviation: "NE"
+            },
+            {
+                name: "Nevada",
+                abbreviation: "NV"
+            },
+            {
+                name: "New Hampshire",
+                abbreviation: "NH"
+            },
+            {
+                name: "New Jersey",
+                abbreviation: "NJ"
+            },
+            {
+                name: "New Mexico",
+                abbreviation: "NM"
+            },
+            {
+                name: "New York",
+                abbreviation: "NY"
+            },
+            {
+                name: "North Carolina",
+                abbreviation: "NC"
+            },
+            {
+                name: "North Dakota",
+                abbreviation: "ND"
+            },
+            {
+                name: "Northern Mariana Islands",
+                abbreviation: "MP"
+            },
+            {
+                name: "Ohio",
+                abbreviation: "OH"
+            },
+            {
+                name: "Oklahoma",
+                abbreviation: "OK"
+            },
+            {
+                name: "Oregon",
+                abbreviation: "OR"
+            },
+            {
+                name: "Palau",
+                abbreviation: "PW"
+            },
+            {
+                name: "Pennsylvania",
+                abbreviation: "PA"
+            },
+            {
+                name: "Puerto Rico",
+                abbreviation: "PR"
+            },
+            {
+                name: "Rhode Island",
+                abbreviation: "RI"
+            },
+            {
+                name: "South Carolina",
+                abbreviation: "SC"
+            },
+            {
+                name: "South Dakota",
+                abbreviation: "SD"
+            },
+            {
+                name: "Tennessee",
+                abbreviation: "TN"
+            },
+            {
+                name: "Texas",
+                abbreviation: "TX"
+            },
+            {
+                name: "Utah",
+                abbreviation: "UT"
+            },
+            {
+                name: "Vermont",
+                abbreviation: "VT"
+            },
+            {
+                name: "Virgin Islands",
+                abbreviation: "VI"
+            },
+            {
+                name: "Virginia",
+                abbreviation: "VA"
+            },
+            {
+                name: "Washington",
+                abbreviation: "WA"
+            },
+            {
+                name: "West Virginia",
+                abbreviation: "WV"
+            },
+            {
+                name: "Wisconsin",
+                abbreviation: "WI"
+            },
+            {
+                name: "Wyoming",
+                abbreviation: "WY"
+            }
+        ];
+    }
+
+</script>
+
+<style type="text/css">
+    .angucomplete-dropdown {
+        overflow-y: auto;
+        max-height: 200px;
+    }
+
+
+    .angucomplete-holder {
+        position: relative;
+    }
+
+    /* fixed social*/
+    #fixed-social {
+        position: fixed;
+        top: 130px;
+    }
+
+        #fixed-social a {
+            color: #fff;
+            display: block;
+            height: 40px;
+            position: relative;
+            text-align: center;
+            line-height: 40px;
+            width: 40px;
+            margin-bottom: 1px;
+            z-index: 2;
+        }
+
+            #fixed-social a:hover > span {
+                visibility: visible;
+                left: 41px;
+                opacity: 1;
+            }
+
+            #fixed-social a span {
+                line-height: 40px;
+                left: 60px;
+                position: absolute;
+                text-align: center;
+                width: 120px;
+                visibility: hidden;
+                transition-duration: 0.5s;
+                z-index: 1;
+                opacity: 0;
+            }
+
+    .fixed-facebook {
+        background-color: #00AAE5;
+    }
+
+        .fixed-facebook span {
+            background-color: #00AAE5;
+        }
+
+    .fixed-twitter {
+        background-color: #7D3895;
+    }
+
+        .fixed-twitter span {
+            background-color: #7D3895;
+        }
+
+    .fixed-gplus {
+        background-color: #00AF54;
+    }
+
+        .fixed-gplus span {
+            background-color: #00AF54;
+        }
+
+    .fixed-linkedin {
+        background-color: #FFC41E;
+    }
+
+        .fixed-linkedin span {
+            background-color: #FFC41E;
+        }
+
+    .fixed-instagrem {
+        background-color: #ED2B29;
+    }
+
+        .fixed-instagrem span {
+            background-color: #ED2B29;
+        }
+
+    .fixed-tumblr {
+        background-color: #EB1471;
+    }
+
+        .fixed-tumblr span {
+            background-color: #EB1471;
+        }
+    /*end fixed social*/
+
+    .Complete-dropdown {
+        border-color: #ececec;
+        border-width: 1px;
+        border-style: solid;
+        border-radius: 2px;
+        width: 250px;
+        padding: 6px;
+        cursor: pointer;
+        z-index: 9999;
+        position: absolute;
+        /*top: 32px;
+
+        left: 0px;
+
+        */
+        margin-top: -6px;
+        background-color: #ffffff;
+    }
+
+
+
+    .angucomplete-searching {
+        color: #acacac;
+        font-size: 14px;
+    }
+
+
+
+    .angucomplete-description {
+        font-size: 14px;
+    }
+
+
+
+    .angucomplete-row {
+        padding: 5px;
+        color: #000000;
+        margin-bottom: 4px;
+        clear: both;
+    }
+
+
+
+    .angucomplete-selected-row {
+        background-color: lightblue;
+        color: #ffffff;
+    }
+
+
+
+    .angucomplete-image-holder {
+        padding-top: 2px;
+        float: left;
+        margin-right: 10px;
+        margin-left: 5px;
+    }
+
+
+
+    .angucomplete-image {
+        height: 34px;
+        width: 34px;
+        border-radius: 50%;
+        border-color: #ececec;
+        border-style: solid;
+        border-width: 1px;
+    }
+
+    </style>

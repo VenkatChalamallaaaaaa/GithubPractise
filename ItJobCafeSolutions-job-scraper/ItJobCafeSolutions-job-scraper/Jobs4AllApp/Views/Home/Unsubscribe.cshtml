@@ -1,0 +1,99 @@
+﻿@model Jobs4AllApp.Models.UnsubscribeModel
+
+@{
+    ViewBag.Title = "Unsubscribe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Html.BeginForm("Unsubscribe", "Home", FormMethod.Post, new { @class = "form-horizontal", role = "form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div class="panel-heading alert-info">
+            <div style="text-align:center">
+
+                <h3><b>Unsubscribe</b></h3>
+            </div>
+        </div>
+
+        <div class="row text-center">
+            <div class="col">
+                <div class="panel-body">
+                    <div class="form-group center-block">
+                        @Html.LabelFor(model => model.Emailid,htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.EditorFor(model => model.Emailid, new {htmlAttributes = new { @class = "form-control" }})
+                            @Html.ValidationMessageFor(model =>model.Emailid, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ResponsCode,htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-6">
+                            @Html.DropDownList("SelectedResponsCode",Model.ResponsCode, new{@class = "form-control",@id ="Reasonid",data_placeholder = "Select a Reason..."})
+                            @Html.ValidationMessageFor(model =>model.SelectedResponsCode, "", new{@class = "text-danger"})
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @*@Html.LabelFor(model => model.Type,htmlAttributes: new { @class = "control-label col-md-2" })*@
+                        <div class="col-md-6">
+                            @Html.HiddenFor(model => model.Type, new{ htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model =>model.Type, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="align-center">                      
+                        <div class="col-md-12">
+                            <h2 class="text-center "><input type="submit" value="Submit" class="btn btn-primary btn-lg" /></h2>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+}
+
+
+
+        @section Scripts {
+            @Scripts.Render("~/bundles/jqueryval")
+        }
+        <style>
+            .j4aform {
+                margin: 0px auto 0px auto;
+                width: 800px;
+                /*border-top:#007aff 10px solid;*/
+                /*border-bottom :#007aff 5px solid;*/
+            }
+
+            .j4header {
+                background-color: #f8f8f8;
+                color: #0094ff;
+                padding-bottom: 5px;
+            }
+
+            .j4aform-background {
+                background-color: #f8f8f8;
+            }
+
+            .redio {
+                margin: 2px;
+                width: 10px;
+                font: 500;
+            }
+
+            .mand {
+                font-size: 14px;
+                font-weight: bold;
+                color: red;
+                margin-left: 5px;
+            }
+        </style>

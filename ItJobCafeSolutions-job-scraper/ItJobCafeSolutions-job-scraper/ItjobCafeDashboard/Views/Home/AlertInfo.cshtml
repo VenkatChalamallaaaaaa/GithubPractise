@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html ng-app="DashboardApp">
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    <script src="~/Scripts/angular.js"></script>
+    <script src="~/NgScripts/Dashboard/AppModule.js"></script>
+    <script src="~/NgScripts/Dashboard/Controller.js"></script>
+    <script src="~/NgScripts/Dashboard/Service.js"></script>
+   
+</head>
+<body ng-controller="DashboardCtl">
+    <h2>Alert Information</h2>
+
+    <hr />
+
+    <div>
+        <table class="table table-striped w-auto">
+            <tr>
+                @*<th scope="row">
+                    Source Id
+                </th>*@
+                <th scope="row">
+                    Source Name
+                </th>
+                <th>
+                    Active Jobs
+                </th>
+                <th>
+                    Yesterday Jobs
+                </th>
+                <th>
+                    Today (New Jobs)
+                </th>
+            </tr>
+            <tr ng-repeat="emp in employees" class="table-info">
+               
+                <td>
+                    <b> {{emp.SourceName}} </b>
+
+                </td>
+                <td>
+                    {{emp.LiveJobs}}
+                </td>
+                <td>
+                    {{emp.Yesterday}}
+                </td>
+                <td>
+                    {{emp.Today}}
+                </td>
+            </tr>
+            <tr><td>Total :  {{total}}</td></tr>
+        </table>
+    </div>
+
+
+
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,34 @@
+﻿@using Jobs4AllApp.Models
+
+<script type="text/javascript">
+    var _gaq = _gaq || [];
+    _gaq.push(['_setAccount', 'UA-163815845-1']);
+
+    @{
+        var googleAnalyticsEvents =
+            (List<GoogleEventModel>)TempData["GoogleAnalyticsEvents"];
+    }
+
+    @if (googleAnalyticsEvents != null) {
+        foreach (var googleAnalyticsEvent in googleAnalyticsEvents) {
+            var label = googleAnalyticsEvent.Label == null ? "undefined" :
+                string.Format("'{0}'", Json.Encode(googleAnalyticsEvent.Label));
+            var value = googleAnalyticsEvent.Value == null ? "undefined" :
+                string.Format("{0}", googleAnalyticsEvent.Value);
+            var nonInteraction = googleAnalyticsEvent.NonInteraction == null ? "false" :
+                string.Format("{0}", googleAnalyticsEvent.NonInteraction).ToLower();
+
+            @:_gaq.push(['_trackEvent', '@googleAnalyticsEvent.Category','@googleAnalyticsEvent.Action', @Html.Raw(label), @value, @nonInteraction]);
+        }
+    }
+
+    //_gaq.push(['_trackEvent', 'EMAIL-ALERTS','UNIQUE', 'APPCASTCPC', 1, true]);
+    _gaq.push(['_trackPageview']);
+
+    (function () {
+        var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+        ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') +
+            '.google-analytics.com/ga.js';
+        var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+    })();
+</script>

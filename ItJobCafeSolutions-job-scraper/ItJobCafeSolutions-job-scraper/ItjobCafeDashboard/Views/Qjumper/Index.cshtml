@@ -1,0 +1,121 @@
+﻿@model ItjobCafeDashboard.Models.ClsQJumper
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+
+
+    <div class="col-lg-12 col-xs-12">
+
+        <div class="img-rounded Txtwhite">
+            <div class="col-lg-12 col-xs-12 ">
+                <div class="col-md-12 "><h4>QJUMPER - API </h4></div>
+            </div>
+            <hr />
+            <div class="col-lg-12 img-rounded SearchBox Homepagesearchbox">
+
+                @using (Html.BeginForm("index", "Qjumper", FormMethod.Post))
+                {
+                    <div class="col-sm-1 ">
+                        <p class="text-left Txtwhite"> Skills </p>
+
+                    </div>
+
+                    <div class="col-sm-3 ">
+                        <input type="text" class="form-control input-m" placeholder="Skills" name="title" id="title" />
+
+                    </div>
+                    <div class="col-sm-1">
+                        <p class="text-left Txtwhite">City,State</p>
+
+                    </div>
+                    <div class="col-sm-2">
+
+                        <input type="text" class="form-control input-m" placeholder="City" name="City" id="city"  />
+
+                    </div>
+                    <div class="col-sm-2">
+                        @Html.DropDownList("SelectedState", ViewBag.StateList as SelectList, "Select a State", new { @class = "form-control" })
+                    </div>
+                        <div class="col-sm-2 ">
+
+
+                            <input type="submit" class="btn btn-primary btn-sm btn-block" value="Search" id="btnsubmit" />
+
+                            @*<p class="help-block text-left">  <a href="../../browse-jobs" title="Browse Jobs" rel="nofollow" class="Lnk_white">+Advanced Search</a></p>*@
+                        </div>
+                        }
+
+                    </div>
+                </div>
+    </div>
+</div>
+
+<div class="dataTables_info">
+
+
+
+
+
+    @if (Model.result != null)
+    {
+        if (Model.result.matchedTalents != null)
+        {
+            foreach (var item in Model.result.matchedTalents)
+            {
+
+            @Html.Partial("_Partial", item)
+
+            }
+        }
+        else
+        { 
+           <h4> Data not found </h4>
+        }
+    }
+
+</div>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+<script src="//code.jquery.com/jquery-1.10.2.js"></script>
+<script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+<script type="text/javascript">
+
+
+
+    $('#LocationId22').autocomplete({
+        source: function (request, response) {
+            var autocompleteUrl = '/Qjumper/GetLocations';
+            $.ajax({
+                url: autocompleteUrl,
+                type: 'GET',
+                data: { location: $('#LocationId').val() },
+                cache: false,
+                dataType: 'json',
+                success: function (data) {
+
+                    response($.map(data, function (item) {
+                        // alert(item.Text);
+                        return { label: item.Name, value: item.Name };
+                    }))
+
+
+                },
+                error: function (xmlHttpRequest, textStatus, errorThrown) {
+                    console.log('some error occured', textStatus, errorThrown);
+                }
+            });
+        },
+        minLength: 2,
+        select: function (event, ui) {
+            // alert('you have selected ' + ui.item.label + ' ID: ' + ui.item.value);
+            $('#LocationId').val(ui.item.label);
+            return false;
+        }
+    });
+
+
+
+
+</script>

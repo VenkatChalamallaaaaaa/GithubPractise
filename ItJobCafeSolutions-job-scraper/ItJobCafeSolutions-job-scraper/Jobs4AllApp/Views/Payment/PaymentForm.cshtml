@@ -1,0 +1,330 @@
+﻿@model Jobs4AllApp.Models.PaymentManagement.PaymentModel
+
+@{
+    ViewBag.Title = "PaymentForm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts
+{
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script type="text/javascript">
+
+    $(document).on("change keyup blur", "#txtdis", function () {
+
+
+        if ($('#txtdis').val() == "J4A30") {
+            var main = $('#txtprice').val();
+            var disc = $('#txtdis').val().replace("J4A30", "30");
+            var dec = (disc / 100).toFixed(2);
+            var mult = main * dec
+            var discont = main - mult.toPrecision(2);
+            $('#txtfinal').val(discont);
+
+        }
+        else
+        {
+            if ($('#txtdis').val() == "")
+                $('#txtfinal').val($('#txtprice').val());
+        }
+
+    });
+
+
+
+</script>
+
+
+    @Scripts.Render("~/bundles/jqueryui")
+    @Styles.Render("~/Content/cssjqryUi")
+
+    <script type="text/javascript">
+         $(".digit").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57))
+            {
+                $("#errormsg").html("Digits Only").show().fadeOut("slow");
+                return false;
+            }
+            else
+            {
+                if ($(".digit").val().length < 16) {
+                    return true;
+
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+         });
+    </script>
+
+
+
+
+<script type="text/javascript">
+         $(".cardcode").keypress(function (e) {
+            if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57))
+            {
+                $("#errormsg").html("Digits Only").show().fadeOut("slow");
+                return false;
+            }
+            else
+            {
+                if ($(".cardcode").val().length < 3) {
+                    return true;
+
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+         });
+</script>
+
+
+}
+
+@using (Html.BeginForm("PaymentForm", "Payment", FormMethod.Post, new { @class = "form-horizontal", role = "form", enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container">
+        <div>
+            <ol class="breadcrumb">
+                <li><a href="https://www.jobs4all.us">Home</a></li>
+                <li><a href="/JobPost/EmployerDashboard"> Employer Dashboard</a></li>                
+                <li><a href="/JobPost/SingleJobPost?job=new">Job Post</a></li>
+                <li> Payment</li>
+            </ol>
+        </div>
+      
+        @*@if (Model.Message == "Your Payment is failed")
+        {
+            <div class="alert-danger "> <h3>  @Model.Message  </h3> </div>
+        }*@
+        <div class="j4aform">
+            @{ Html.RenderPartial("_Message", ""); }
+            <div class="panel-default">
+                <div class="table table-bordered alert-primary">
+                    <div> <h3 class="text-center"><b>Payment Details</b></h3></div>
+                </div>
+            </div>
+                
+                <div class="panel-body j4aform-background">
+                    <div class="col-lg-6">
+                        <div class="table">                            
+                            <table>
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.CompanyName, htmlAttributes: new { })</td>
+                                    <td>
+                                        @Html.EditorFor(model => model.CompanyName, new { htmlAttributes = new { @class = "form-control", id = "txtCompany", placeholder = "Enter Company Name", tabindex = "1" } })
+                                                                        @Html.ValidationMessageFor(model => model.CompanyName, "", new { @class = "text-danger" })
+                                                                    </td>
+
+                                </tr>
+                               
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.CardNumber, htmlAttributes: new { })<span class="mand">*</span> </td>
+                                    <td>
+                                        @Html.EditorFor(model => model.CardNumber, new { htmlAttributes = new { @class = "form-control digit ",  placeholder = "Enter Card Number", tabindex = "7" } })
+                                        @Html.ValidationMessageFor(model => model.CardNumber, "", new { @class = "text-danger" })
+                                </tr>   
+
+                              
+                              
+
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.NameonCard, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.NameonCard, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Name on Card", tabindex = "10" } })
+                                        @Html.ValidationMessageFor(model => model.NameonCard, "", new { @class = "text-danger" })
+                                    </td>
+
+                                </tr>   
+                                @*<tr>
+                                    <td>@Html.LabelFor(model => model.FirstName, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter First Name",tabindex ="12" } })
+                                        @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                                    </td>
+
+                                </tr>*@
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.Address, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Address(Street Name)", tabindex = "14" } })
+                                        @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.City, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter City", tabindex = "16" } })
+                                        @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>
+
+
+                                @*<tr>
+                                    <td>@Html.LabelFor(model => model.Zip, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Zip, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Area Code" } })
+                                        @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>*@
+
+                                @*<tr>
+                                    <td>@Html.LabelFor(model => model.Email, htmlAttributes: new { })*</td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Email ID" } })
+                                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>*@
+                                @*<tr>
+                                    <td>@Html.LabelFor(model => model.Phone, htmlAttributes: new { })*</td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Phone Number" } })
+                                        @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>*@                                                                            
+
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="table">
+                            <table>
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.Price, htmlAttributes: new { })</td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control", id = "txtprice", placeholder = "Enter Amount", type = "number", min = "0.01", step = "0.01", max = "10000", tabindex = "2",  } })
+                                                                        @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger" })
+
+                                                                    </td>
+
+                                </tr>
+                                
+                                  <tr>
+                                    <td><b>Expiration Date</b><span class="mand">*</span></td>
+                                    @*<td>@Html.LabelFor(model => model.SelectedMonth, htmlAttributes: new { })<span class="alert TxtRed boldfont">*</span></td>*@
+                                    <td>
+                                       
+                                           
+                                              
+                                                 <div class="float-left ">@Html.DropDownList("SelectedMonth", Model.MM,  new { @class = "form-controlDp", @id = "Monthid", data_placeholder = "Month", tabindex = "7" })
+                                                @Html.ValidationMessageFor(model => model.SelectedMonth, "", new { @class = "text-danger" })</div>   
+                                              
+                                            
+                                        <div class="float-left ">
+                                            @Html.DropDownList("SelectedYear", Model.YYYY, new { @class = "form-controlDp", @id = "Monthid", data_placeholder = "Year", tabindex = "9" })
+                                            @Html.ValidationMessageFor(model => model.SelectedYear, "", new { @class = "text-danger" })
+                                        </div>
+                                    </td>
+                                   
+                                </tr>
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.SecurityID, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.SecurityID, new { htmlAttributes = new { @class = "form-control cardcode", placeholder = "Enter CVC Code",tabindex ="11" } })
+                                        @Html.ValidationMessageFor(model => model.SecurityID, "", new { @class = "text-danger" })
+                                    </td>
+
+                                </tr>
+
+                                @*<tr>
+                                    <td>@Html.LabelFor(model => model.LastName, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Last Name", tabindex = "13" } })
+                                        @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                                       
+                                    </td>
+                                </tr>*@     
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.SelectedStateID, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.DropDownList("SelectedStateID", Model.StateListItems, new { @class = "ControlWidth form-control", @id = "StateId", data_placeholder = "Select a State...", tabindex = "15" })                                        
+                                         @Html.ValidationMessageFor(model => model.SelectedStateID, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>
+                             
+                                <tr>
+                                    <td>@Html.LabelFor(model => model.Zip, htmlAttributes: new { })<span class="mand">*</span></td>
+                                    <td>
+                                        @Html.EditorFor(model => model.Zip, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter Area Code", tabindex = "17 " } })
+                                        @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="tox-pop--align-left">
+
+                                        <div>
+                                           <a href="https://jobs4all.us/Home/TermsAndConditions" target="_blank" title="Terms & conditions">Terms & conditions</a>
+                                        </div>
+
+                                    </td>
+                                </tr>
+
+
+                                <tr>                                    
+                                    <td>
+                                        <div class="tox-pop--align-left">
+                                            <input type="submit" value="Pay" class="btn btn-primary btn-group-lg" />
+                                        </div>
+                                    </td>
+                                </tr>
+                               
+                            </table>
+                        </div>
+                    </div>
+                    
+                </div>
+           
+            </div>
+
+      
+</div>
+
+
+}
+
+
+
+<style>
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 800px;
+         /*border-top:#007aff 10px solid;*/
+         /*border-bottom :#007aff 5px solid;*/ 
+    }
+
+    .j4header {
+        background-color: #f8f8f8;
+        color: #0094ff;
+        padding-bottom: 5px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8;
+    }
+
+    .redio {
+        margin: 2px;
+        width: 10px;
+        font: 500;
+    }
+
+    .mand
+     {
+       font-size:14px;
+       font-weight:bold;
+       color:red;
+       margin-left:5px;  
+     }
+
+</style>

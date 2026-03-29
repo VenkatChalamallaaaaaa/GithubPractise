@@ -1,0 +1,116 @@
+﻿ <!-- Start Header Jumbotron-->
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+<script src="~/Scripts/dirPagination.js"></script>
+<script src="~/NgScripts/JobSearch/jobs.js"></script>
+
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/NgScripts/Home/AutoFill.js"></script>
+<div>
+    <div class="text-center" style="margin-top: -30px;" ng-app="jobIndex">
+
+        <div class="header">
+            @using (Html.BeginForm("jobs", "JobSearch", FormMethod.Post))
+            {
+                <form>
+                    <div ng-app="jobIndex" ng-controller="IndexCtrl">
+                        @*<input type="text" class="search-field Keyword" placeholder="Title, Company" autocomplete="off" name="Title" id="SearchId" ng-change="onTitleEdit(selected1)" ng-model="selected1" typeahead="title.Abbreviation as title.Name for title in states1 | filter:$viewValue | limitTo:8" typeahead-input-formatter="formatLabel1($model)">
+                            <input type="text" class="search-field Location" placeholder="State" name="location" autocomplete="off" ng-change="onedit()" ng-model="selected" typeahead="state.Abbreviation as state.Name for state in states | filter:$viewValue | limitTo:8" typeahead-input-formatter="formatLabel($model)">*@
+                        <input type="text" class="search-field" ng-model="Jobtitle" name="Title" placeholder="Job Title, Company" />
+                        <select name="states" ng-model="stateSelect" class="search-field">
+                            <option value=""> Select State </option>
+                            <option ng-repeat="option in States1" value="{{option.abbreviation}}">{{option.name}}</option>
+                        </select>
+                        <button class="search-btn" type="submit">
+                            Search
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+    <header class="jumbotron back-image" style="background-image: url('../../Images/top1.jpg');  border-bottom: 3px solid #007bff;"></header> <!-- End Header Jumbotron -->
+    <!-- Start Job Alert -->
+    @*<div class="container">
+        <div class="text-center">
+            <h2>Don't miss your dream job...</h2>  </br>
+            <p align="center">
+                <button type="button" class="btn btn-primary">Create Job Alert</button>
+                @*<button type="button" class="btn btn-primary">Post Your Resume </button>*@
+    @*</p>
+            </div>
+        </div>**@
+
+
+    <!-- End Job Alert -->
+    <!-- Start Category Area   -->
+    <section class="category-area1 site-section bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-top text-center">
+                        <h2>Browse job by category</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4">
+                        <a href="~/JobSearch/Jobs?q=Accounting">
+                            <img src="~/Images/cat1.png" alt="Accounting & Finance" />
+                            <h4> Accounting & Finance</h4>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4">
+                        <img src="~/Images/cat11.png" alt="Transport">
+                        <a href="~/JobSearch/Jobs?q=Transportation">  <h4> Transportation</h4></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4">
+                        <img src="~/Images/cat13.png" alt="HealthCare">
+                        <a href="~/JobSearch/Jobs?q=HealthCare">  <h4> Health Care</h4></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4 mb-lg-0">
+                        <img src="~/Images/cat5.png" alt="category">
+                        <a href="~/JobSearch/Jobs?q=Marketing and Sales">  <h4> Marketing and Sales</h4></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center">
+                        <img src="~/Images/cat8.png" alt="category">
+                        <a href="~/JobSearch/Jobs?q=Customer Support">  <h4> customer Support</h4></a>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4">
+                        <img src="~/Images/cat12.png" alt="category">
+                        <a href="~/JobSearch/Jobs?q=Food and Restarents">  <h4> Food and Restarents</h4></a>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4 mb-lg-0">
+                        <img src="images/cat6.png" alt="category">
+                        <h4>Engineer & Architect</h4>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="single-category text-center mb-4 mb-md-0">
+                        <img src="~/Images/cat7.png" alt="category">
+                        <h4>Design & Creative</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>

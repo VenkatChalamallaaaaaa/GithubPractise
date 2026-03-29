@@ -1,0 +1,41 @@
+﻿@model Jobs4AllApp.Models.PaymentManagement.PaymentConfirmationModel
+
+@{
+    ViewBag.Title = "PaymentConfirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<body>
+
+
+    <div class="container">
+
+        @if (Model.Status == 1)
+        {
+
+            <div class="text-center">
+                <h2> Thank you for Payment </h2>
+            </div>
+
+            <p class="text-center"> <h3> This is a confirmation that we've just received your online payment. Your transaction number is: <b> @Model.TransactionId</b>  and Total Amount: $ @Model.Price </h3>  </p>
+        }
+        else
+        {
+            <div class="text-center">
+                <h2> Sorry - your payment is unsucessful, please try after some time. </h2>
+            </div>
+
+          
+        }
+    </div>
+
+</body>
+
+
+
+
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

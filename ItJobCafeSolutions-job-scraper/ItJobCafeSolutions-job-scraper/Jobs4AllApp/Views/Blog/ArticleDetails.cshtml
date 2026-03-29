@@ -1,0 +1,180 @@
+﻿@using Jobs4AllApp.Models.Blogs
+@model BlogModel
+@{
+    ViewBag.Title = "ArticleDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+
+
+
+
+@section metatags
+{
+
+    <title>@Model.Title</title>
+    <meta name="keywords" content="@Model.keywords">
+    <meta name="description" content="@Model.MetaDescription">
+    <meta name="referrer" content="origin-when-cross-origin">
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="@Model.Title" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image:width" content="725" />
+    <meta property="og:image:height" content="350" />
+    <meta property="og:image:type" content="image/jpeg" />
+    @{
+        var mapAddress = @Model.Title;
+
+       var m = @Model.ModifiedTitle;
+    }
+
+    <meta property="og:url" content="https://www.jobs4all.us/Blog/Articledetails?title=@m&Bid=@Model.Sno" />
+
+
+
+    <meta property="og:description" content="@Model.MetaDescription">
+    <meta property="og:site_name" content="JOBS4ALL.US" />
+    <meta property="og:image" content="https://jobs4all.us/Images/blogimages/@Model.ImagePath"/>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="Jobs4all" />
+    <meta name="twitter:creator" content="Jobs4all" />
+    <meta name="twitter:title" content="@Model.Title" />
+    <meta name="twitter:description" content="@Model.MetaDescription" />
+  
+    <meta name="twitter:image" content="https://jobs4all.us/Images/blogimages/@Model.ImagePath" />
+}
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+<script type="text/javascript" src="https://platform-api.sharethis.com/js/sharethis.js#property=5f181ce3c0b69e00123ab6be&product=inline-share-buttons" async="async"></script>
+<script src="~/Scripts/dirPagination.js"></script>
+<script src="~/NgScripts/Blogs/articleslist.js"></script>
+@Html.Partial("_AdsVertical")
+<br />
+<body ng-app="myApp1" ng-controller="BlogCtrl">
+    <div class="container">
+        <div>
+            <ol class="breadcrumb">
+                <li><a href="https://www.jobs4all.us">Home</a></li>
+                <li><a href="https://Blog/Bloglist">Blog</a></li>
+                <li>Article Details</li>
+            </ol>
+        </div>
+        <div class="page-header center-text">
+            <h1>@Model.Title</h1>
+        </div>
+        <div class="col-lg-9">
+
+            <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>@Html.DisplayFor(modelItem => modelItem.Author)
+            <span class="glyphicon glyphicon-calendar glyphicon-align-left" aria-hidden="true"></span>@Html.DisplayFor(modelItem => modelItem.PostedDate)<span class="tab-space"> </span>
+            <span class="glyphicon glyphicon-eye-open glyphicon-align-left tab-space" aria-hidden="true">Viewed</span><span class="tab-space"> @Html.DisplayFor(modelItem => modelItem.TotalViews) Times</span>
+            <span class="glyphicon glyphicon-user tab-space" aria-hidden="true">Viewed by</span><span class="tab-space"> @Html.DisplayFor(modelItem => modelItem.DistinctViews) People</span>
+            <br /><br />
+
+            <p><b>@Html.Raw(Model.Description)</b></p>
+
+            <img src="~/Images/BlogImages/@Model.ImagePath" /> <br />
+            <span id="SpmDetails"></span><p>@Html.Raw(Model.Details)</p><br />
+            <div class="sharethis-inline-share-buttons"></div><br />
+            <P><b>Comments:</b>(@Model.TotalNoofComments)</P>
+            <div class="list-group-item-text col-md-9">
+                @*<a href="#" class="list-group-item active">*@
+                <h4 class="list-group-item-heading center-block">Leave a Reply</h4>
+                <p class="list-group-item-text ">
+                    @*<p ng-model="Sno">@Html.DisplayFor(m => m.Sno)</p>*@
+                <p><input id="txtbid" type="hidden" value='@Model.Bid' /></p>
+                <p><input id="txtName" type="text" placeholder="Name" name="Name" ng-model="Name" class="resizedTextbox" /></p>
+                <p><input id="txtEmailid" type="text" placeholder="Email id" name="Email" ng-model="Email" class="resizedTextbox" /></p>
+
+                <p><textarea id="txtComments" type="text" placeholder="Comment" name="Comments" ng-model="Comments" class="resizedTxtmult"></textarea></p>
+                <input type="button" id="button" value="Post Comment" ng-click="saveComments('@Model.Bid',Name, Email, Comments)" class="btn btn-primary btn-sm" />
+
+                </p>
+                @*</a>*@
+                <br />
+            </div>
+        </div>
+
+        <div></div>
+
+        <div class="list-group">
+            <a href="#" class="list-group-item active">
+                <h4 class="list-group-item-heading">Subscribe To Our Newsletter</h4>
+                @*<div class="col-lg-3 list-group-item active">*@
+                <p class="list-group-item-text">
+                    <input type="text" name="Emailid" ng-model="Emailid" placeholder="Email ID" class="input" />
+                    <input type="Submit" value="Submit" ng-click="savesubemail(Emailid)" class="btn btn-primary btn-sm" />
+                    @*@Html.Label("Thank you for subscribing")*@
+                </p>
+                @*</div>*@
+            </a>
+
+        </div>
+
+        <div class="col-lg-3 p-0">
+            <! –– Media.Net Body ––>
+
+
+
+            <div id="236621897">
+                <script type="text/javascript">
+                    try {
+                        window._mNHandle.queue.push(function () {
+                            window._mNDetails.loadTag("236621897", "160x600", "236621897");
+
+                        });
+                    }
+                    catch (error) { }
+                </script>
+            </div>
+        </div>
+        <div class="col-lg-3 align-right">
+            <h4 class="list-group-item-heading">Latest Articles</h4>
+            <table>
+                <tr>
+                    <td class="list-group">
+                        @*<a href="#" class="list-group-item active">*@
+
+
+                        <p class="list-group-item-text">
+                            <h5><a href="~/Blog/ArticleDetails/?title=@Model.ModifiedTitle&Bid=@Model.Sno}">@Model.ModifiedTitle</a></h5>
+
+
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+    @*</div>*@
+</body>
+
+<style>
+    .input {
+        color: black;
+    }
+
+    .resizedTextbox {
+        width: 300px;
+        height: 30px;
+        padding: 1px
+    }
+
+    .resizedTxtmult {
+        width: 300px;
+        height: 50px;
+        padding: 1px
+    }
+
+    /*input[type="text"], textarea {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial;
+    }*/
+
+
+</style>

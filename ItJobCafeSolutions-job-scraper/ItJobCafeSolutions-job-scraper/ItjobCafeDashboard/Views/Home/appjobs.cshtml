@@ -1,0 +1,468 @@
+﻿
+
+
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.min.js"></script>
+
+<script src="~/Scripts/dirPagination.js"></script>
+
+<body>
+
+    <div ng-app="myApp" ng-controller="categoryCtrl">
+        <div class="row" style="background-color:#e9eff5">
+
+
+            <nav class="navbar navbar-form">
+                <div class="container text-center">                
+
+                    <div>
+                        <div class="container f">
+                            
+                            <div class="row">
+                                <div class="col-lg-2">
+                                    <div class="text-right"> <span class="SearchHead"> Search Keys: </span></div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="text-left">
+                                        <input class="form-control input-lg " placeholder="Job Title, Skills.." name="Title" id="SearchId" type="text" >
+                                    </div>
+                                </div>
+                                <div class="col-lg-1">
+                                    <div class="text-right">  <span class="SearchHead">Location:</span></div>
+                                </div>
+                                <div class="col-lg-3">                                  
+                                        <input class="form-control input-lg" placeholder="City, State, Zip " name="Location" id="Location" type="text" style="width: 400px;">
+                                                                                   
+                                </div>
+                                <div class="col-lg-2">
+
+                                    <button class="btn btn-default input-lg" type="button" id="searchbutton"> Search Jobs <i class="glyphicon glyphicon-search"></i></button>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                </div>
+            </nav>
+        </div>
+        <hr />
+       
+        <div class="row">
+            <div class="col-lg-2">
+                <div class="formRight">
+                    <table class="table table-striped">
+                       
+                        <tr>
+                            <td>
+                                <h5> Sort By</h5> 
+                               
+                                <select name="selDate" class="search_categories" ng-model="SortOrderModel" ng-change="SetSortOrder()">
+                                    <option value="0" selected>Date</option>
+                                    <option value="1">Relevent</option>
+                                </select>
+                            </td> 
+                        </tr>
+                    </table>
+                    <hr />
+
+
+                </div>
+                <div class="panel-group" id="accordion">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#panel1" ng-click="generate()"><i class="glyphicon glyphicon-minus"></i>Companies</a>
+                            </h4>
+
+                        </div>
+                        <div id="panel1" class="panel-collapse collapse in">
+                            <div class="panel-body">
+                                <table>
+                                    <tr ng-repeat="value in data | unique:'Company'" >
+                                        <td> <a href="" ng-click="GetCompany(value.Company)"> <span class="Company">{{ value.Company }} </span></a> </td>
+                                    </tr>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#panel2"><i class="glyphicon glyphicon-plus"></i>States</a>
+                            </h4>
+
+                        </div>
+                        <div id="panel2" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <table>
+                                    <tr ng-repeat="value in data | unique:'State'">
+                                        <td> <a href="" ng-click="GetState(value.State)"> <span class="Company">{{ value.State }} </span></a> </td>
+                                    </tr>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a class="accordion-toggle" data-toggle="collapse" data-parent="#accordion" href="#panel3"><i class="glyphicon glyphicon-plus"></i>City</a>
+                            </h4>
+
+                        </div>
+                        <div id="panel3" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <table>
+                                    <tr ng-repeat="value in data | unique:'City'">
+                                        <td> <a href="" ng-click="GetCity(value.City)"> <span class="Company">{{ value.City }} </span></a> </td>
+                                        
+                                    </tr>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-10">
+
+                <table class="table table-hover">
+                    @*<thead>
+                        <tr>
+                            <th><hr></th>
+                        </tr>
+                    </thead>*@
+                    <tbody>
+                        <tr dir-paginate="value in data | SearchFilter:this| orderBy:SortbyField|itemsPerPage: 5 ">
+                            <td>
+                                <div class="row">
+                                    <div class="col-lg-10 col-xs-10">
+                                        <span class="Title">  <a ng-href='{{value.Url}}' target='_blank'> {{ value.Title }} </a></span>
+                                    </div>
+                                    <div class="col-lg-2 col-xs-2">
+                                        <span class="Company">{{ value.PublishedDate }} </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-lg-4 col-xs-4">
+                                        <span class="Company">{{ value.Company }} </span>
+                                    </div>
+                                    <div class="col-lg-4 col-xs-4">
+                                        <span class="Company">{{ value.City }} </span>
+                                    </div>
+                                    <div class="col-lg-4 col-xs-4">
+                                        <span class="Company">{{ value.State }} </span>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-lg-12 col-xs-12">
+                                        <span class="Des"> {{ value.BriefInfo }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <dir-pagination-controls boundary-links="true"
+                                         direction-links="true">
+                </dir-pagination-controls>
+            </div>
+        </div>
+    </div>
+
+        <script>
+            var app = angular.module('myApp', ['angularUtils.directives.dirPagination']);
+            app.controller('categoryCtrl', ['$scope', '$http', function ($scope, $http) {
+                $scope.data = [];
+                //$scope.Searchfilter = "State";
+                $http.get("/Home/Getxxx").success(function (response) {
+                    $scope.data = response;
+                });
+                $scope.FilterField = "";
+                $scope.FilterValue = "";
+                $scope.SortbyField = "-PublishedDate";
+                $scope.GetCompany = function (value) {
+                    $scope.FilterField = "Company";
+                    $scope.FilterValue = value;
+                };
+                $scope.GetState = function (value) {
+                    $scope.FilterField = "State";
+                    $scope.FilterValue = value;
+                };
+                $scope.GetCity = function (value) {
+                    $scope.FilterField = "City";
+                    $scope.FilterValue = value;
+                };
+                $scope.SortOrderModel = "0";;
+                $scope.SetSortOrder = function () {
+                   
+                    if ($scope.SortOrderModel == "1") {
+                        $scope.SortbyField = ""
+                    }
+                    else {
+                        $scope.SortbyField = "-PublishedDate"
+                    }                   
+                }
+
+            }]);
+
+
+
+
+            app.filter('unique', function () {
+
+                // Take in the collection and which field
+                //   should be unique
+                // We assume an array of objects here
+                // NOTE: We are skipping any object which
+                //   contains a duplicated value for that
+                //   particular key.  Make sure this is what
+                //   you want!
+                return function (arr, targetField) {
+
+                    var values = [],
+                        i,
+                        unique,
+                        l = arr.length,
+                        results = [],
+                        obj;
+
+                    // Iterate over all objects in the array
+                    // and collect all unique values
+                    for (i = 0; i < arr.length; i++) {
+
+                        obj = arr[i];
+
+                        // check for uniqueness
+                        unique = true;
+                        for (v = 0; v < values.length; v++) {
+                            if (obj[targetField] == values[v]) {
+                                unique = false;
+                            }
+                        }
+
+                        // If this is indeed unique, add its
+                        //   value to our values and push
+                        //   it onto the returned array
+                        if (unique) {
+                            values.push(obj[targetField]);
+                            results.push(obj);
+                        }
+
+                    }
+                    return results;
+                };
+            });
+
+            app.filter('SearchFilter', function () {
+
+                return function (arr, targetField) {
+                    if (targetField.FilterField == "") { return arr; }
+                    var values = [],
+                        i,
+                        unique,
+                        l = arr.length,
+                        results = [],
+                        obj;
+                    // Iterate over all objects in the array
+                    // and collect all unique values
+                    for (i = 0; i < arr.length; i++) {
+                        obj = arr[i];
+                        if (obj[targetField.FilterField] == targetField.FilterValue) {
+                            results.push(obj);
+                        }
+                    }
+                    return results;
+                };
+            });
+
+        </script>
+
+
+</body>
+
+<style>
+
+     .loader {
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  border-bottom : 16px solid black;
+  width: 80px;
+  height: 80px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+  position: absolute;
+  top: 45%;
+  left: 45%;
+}
+
+
+
+.spinner{
+  width: 100%;
+height: 100%;
+z-index: 10000;
+position: absolute;
+top: 0;
+left: 0;
+margin: 0 auto;
+text-align: center;
+vertical-align: middle;
+background: white;
+opacity: 0.6;
+}
+
+
+    table th {
+        width: auto !important;
+    }
+    select {
+        border: none;
+        outline: none;
+        scroll-behavior: smooth;
+    }
+    .search_categories {
+        font-size: 16px;
+        font-weight:700;
+        padding: 0px 0px 0px 0px;
+        background: #fff;
+        border: 0px solid #ccc;
+        border-radius: 5px;
+        position: relative;
+    }
+
+    .formRight select {
+        background: red repeat scroll 0 0 #FFFFFF;
+        border: 1px solid #E5E5E5;
+        border-radius: 5px 5px 5px 5px;
+        box-shadow: 0 0 10px #E8E8E8 inset;
+        height: 40px;
+        margin: 0 0 0 0px;
+        padding: 10px;
+        width: 110px;
+    }
+    .container1 {
+        display: inline-flex;
+        flex-wrap: wrap;
+        border: 1px solid black;
+    }
+
+    .flex-direction {
+        flex-direction: row;
+    }
+
+    .div1 {
+        border-right: 1px solid black;
+        background-color: #727272;
+        width: 165px;
+        height: 132px;
+    }
+
+    .div2 {
+        background-color: #fff;
+        width: 314px;
+        height: 132px;
+    }
+
+    .table1 {
+        margin: 10px;
+        width: 95%;
+        border-collapse: separate;
+        border: 1px solid white;
+        border-radius: 10px;
+        height: 100%;
+        display: inline-block;
+    }
+
+    .td1 {
+        color: white;
+        border: 1px solid white;
+        border-radius: 5px;
+        width: 100%
+    }
+
+    .Title {
+        color: red;
+        font-family: arial;
+        font-size: 20px;
+    }
+
+    .Company {
+        color: #ff6a00;
+        font-family: arial;
+        font-size: 16px;
+    }
+    .SearchHead {
+
+        margin-top:15px;
+        color: #ff6a00;
+        font-family: arial;
+        font-size: 20px;
+    }
+
+    .Des {
+        margin-top: 5px;
+        margin-bottom: 5px;
+        font-family: arial;
+        font-size: 14px;
+        font-weight: 200;
+    }
+
+    .td2 {
+        background-clip: padding-box;
+        background-color: #369;
+        color: white;
+        border: 5px solid white;
+        border-radius: 5px;
+    }
+
+    .wrap {
+        width: 100%;
+        overflow: auto;
+    }
+
+    .fleft {
+        float: left;
+        width: 20%;
+        background: blue;
+        min-width: 200px;
+        width: 200px;
+    }
+
+    .fright {
+        float: left;
+    }
+
+    .span1 {
+        font-size: 16px;
+        font-weight: bold;
+        display: block;
+        line-height: 132px;
+        text-align: center;
+    }
+
+
+    .table5 {
+        background: red;
+        border: 1px solid #000;
+        -moz-border-radius: 6px;
+        -webkit-border-radius: 6px;
+        border-radius: 6px;
+        border: solid;
+    }
+</style>
+
+<script>
+    var selectIds = $('#panel1,#panel2,#panel3');
+    $(function ($) {
+        selectIds.on('show.bs.collapse hidden.bs.collapse', function () {
+            $(this).prev().find('.glyphicon').toggleClass('glyphicon-plus glyphicon-minus');
+        })
+    });
+
+</script>

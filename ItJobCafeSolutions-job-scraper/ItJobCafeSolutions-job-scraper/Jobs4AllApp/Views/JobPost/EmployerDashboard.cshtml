@@ -1,0 +1,131 @@
+﻿@model Jobs4AllApp.Models.EmployerDashBoardModel
+
+@{
+    ViewBag.Title = "EmployerDashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+<script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+
+
+<div class="container">
+    <div>
+        <ol class="breadcrumb">
+            <li><a href="http://45.40.132.88:90">Home</a></li>
+            <li> Employer Dashboard</li>
+            
+        </ol>
+    </div>
+    
+    @if (Model.message != "NA")
+    {
+        <div class="alert-success"> <h3>  @Model.message </h3> </div>
+    }
+
+
+    <div class="row">
+        <div class="col-12">
+            <div class="text-right">
+                <input type="button" class="btn-outline-primary" value="Post A Job" onclick="window.location.href='@Url.Action("SingleJobPost", "JobPost" ,new { @job="new" })'" />
+
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+    <div class="row">
+
+
+        <table class="table table-bordered" id="example">
+            <tr class="alert-primary">
+
+                <td colspan="6">
+                    <div class="text-center"><h4>Employer Dashboard</h4>  </div>  <div class="text-right">
+                        @*<input type="button" class="btn-primary" value="Post A Job" onclick="window.location.href='@Url.Action("SingleJobPost", "JobPost" ,new { @job="new" })'" />*@
+
+                    </div>
+                </td>
+            </tr>
+            <tr>
+
+                <th>
+                    Title
+                </th>
+
+                <th>
+                    Location
+                </th>
+                <th>
+                    Posted Date
+                </th>
+                <th>
+                    Closed Date
+                </th>
+                <th>
+                    Status
+                </th>
+                <th>View Options</th>
+            </tr>
+
+            @foreach (var item in Model.JobPosts)
+            {
+                <tr>
+
+                    <td>
+                        @item.JobTitle
+
+                    </td>
+
+                    <td>
+                        @item.JobLocation
+                    </td>
+                    <td>
+                        @item.Posteddate.ToShortDateString()
+                    </td>
+                    <td>
+                        @item.strClosedDate
+                    </td>
+
+                    <td>
+                        @item.strStatus
+                    </td>
+
+
+                    <td>
+                        <a href="../jobpost/SingleJobPostEdit?JobRefId=@item.JobPostRefId">
+                            <span class="glyphicon glyphicon-edit">Edit </span>
+                        </a>
+
+                        <a href="../jobpost/JobDetail?JobRefId=@item.JobPostRefId"> <span class="glyphicon glyphicon-list">View</span> </a> |
+
+                        <a href='@item.url' target="_blank">
+                            @item.options
+                        </a>
+                    </td>
+
+
+                </tr>
+            }
+
+
+
+
+
+        </table>
+
+    </div>
+</div>
+<script>
+
+    $.noConflict();
+
+
+    $(document).ready(function () {
+        $('#example').DataTable();
+    });
+
+</script>

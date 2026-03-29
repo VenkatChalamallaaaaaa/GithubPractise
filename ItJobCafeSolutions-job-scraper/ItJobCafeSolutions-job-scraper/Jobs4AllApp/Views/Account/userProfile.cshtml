@@ -1,0 +1,28 @@
+﻿@model Jobs4AllApp.Models.UserModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Details";
+}
+@{ Html.RenderPartial("_messages", "Admin"); }
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <div style="text-align:center"> <h2 class="panel-title   text-center"><b>User Profile</b></h2></div>
+    </div>
+    @*<div class="panel-body">*@
+    <table class="table">
+        <thead>
+        </thead>
+        <tbody>
+            <tr><td class="col-sm-3">First Name:</td><td>@Model.FirstName</td></tr>
+            <tr><td>Last Name:</td><td>@Model.LastName</td></tr>
+            <tr><td>Title:</td><td>@Model.Title</td></tr>
+            <tr><td>Work Phone:</td><td>@Model.WorkPhone</td></tr>
+            <tr><td>Mobile Phone:</td><td>@Model.MobilePhone</td></tr>
+            <tr><td>Email:</td><td>@Model.Email</td></tr>
+        </tbody>
+    </table>
+    @*</div>*@
+
+</div>
+
+

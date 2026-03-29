@@ -1,0 +1,72 @@
+﻿@using ItjobCafeApp.Models;
+
+
+    @{
+        ViewBag.Title = "ResumeUpdate";
+    }
+<div class="container">
+    <div class="panel-heading text-center">  <h3>Resumes-2024 to 2025</h3> </div>
+
+    <div class="row header1">      
+
+        <div class="col-lg-2"> User Name </div>
+        <div class="col-lg-2"> @ViewBag.Username </div>
+        <div class="col-lg-2"> Upload Count </div>
+        <div class="col-lg-2"> @ViewBag.count </div>
+        <div class="col-lg-2"> Pending </div>
+        <div class="col-lg-2"> @ViewBag.pendingCount </div>
+
+    </div>
+
+        <div class="panel-body">
+
+            <table class="table table-bordered table-responsive table-hover">
+                <tr>
+                    <th>Sno </th>
+                    <th>Uploaded Date</th>
+                    <th>Email </th>
+                    <th>Options</th>
+
+                </tr>
+                @if (Model != null)
+                {
+                foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.sno</td>
+                        <td>@d.DateTime</td>
+                        <td>@d.EmailID</td>
+                        <td>
+                            <a href="/Home/ResumeUploadDetail?sno=@d.sno" class="elements"><span>Update</span></a>
+                        </td>
+                    </tr>
+                }}
+            </table>
+        </div>
+    </div>
+
+<style>
+    .header1 {
+        font-size:large;
+        color:#0026ff;
+       margin-right:100px;
+       background-color:antiquewhite
+        
+    }
+
+    .header2 {
+        margin-left:100px;
+        font-size: medium;
+        color: #0026ff;
+       
+        align-content:center;
+    }
+
+    .header3 {
+        margin-left: 100px;
+        font-size: medium;
+        color: #0026ff;
+        float:right
+    }
+    .
+</style>

@@ -1,0 +1,144 @@
+﻿@model ItjobCafeDashboard.Models.EmailModel
+
+@{
+    /**/
+
+    ViewBag.Title = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+@using (Html.BeginForm("EmailAlert", "Utility", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+<div class="container">
+
+    <div class="j4aform">
+
+        <div class="alert-primary">
+
+            <div class="table table-bordered alert-primary">
+                <div style="text-align:center"> <h3 class="text-center"><b>Alerts-Email</b></h3></div>
+            </div>
+
+
+        </div>
+
+        <div class="panel-body j4aform-background">
+
+            @*@Html.ValidationSummary("", new { @class = "text-danger" })*@
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Email, new { @class = "col-lg-3 control-label" })
+
+                <div class="col-lg-9">
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Subject, "", new { @class = "text-danger" })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.First_Name, new { @class = "col-md-3 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.First_Name, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.First_Name, "", new { @class = "text-danger" })
+
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Subject, new { @class = "col-md-3 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.Subject, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Subject, "", new { @class = "text-danger" })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.City, new { @class = "col-md-3 control-label" }) *
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.City, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.State, new { @class = "col-md-3 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.State, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.State, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Zip, new { @class = "col-md-3 control-label" })
+                <div class="col-md-4">
+                    @Html.TextBoxFor(m => m.Zip, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.User, new { @class = "col-md-3 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("JobType", Model.UsersList, new { @class = "col-md-4 form-control", data_placeholder = "Select JobType..." })
+                    @Html.ValidationMessageFor(model => model.User, "", new { @class = "text-danger" })
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <div class="panel-footer">
+
+            <h2 class="text-right"><input type="submit" value="Send Email" class="btn btn-primary btn-group-lg" /></h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
+
+<style>
+
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 900px;
+        /*border-top:#007aff 10px solid;
+                border-bottom :#007aff 5px solid;*/
+    }
+
+    .j4header {
+        background-color: #f8f8f8;
+        color: #0094ff;
+        padding-bottom: 5px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8
+    }
+
+    .redio {
+        margin: 2px;
+        width: 10px;
+        font: 500;
+    }
+    .txtlenth {
+        width:500px;
+    }
+</style>

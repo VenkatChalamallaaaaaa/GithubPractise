@@ -1,0 +1,41 @@
+﻿
+@{
+    ViewBag.Title = "test2";
+}
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+@*<link href="~/Content/themes/base/jquery.ui.autocomplete.css" rel="stylesheet" />*@
+@*<script data-require="jquery@2.2.4" data-semver="2.2.4" src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>*@
+<link data-require="jquery-ui@1.11.2" data-semver="1.11.2" rel="stylesheet" href="//code.jquery.com/ui/1.11.2/themes/smoothness/jquery-ui.css" />
+@*<script data-require="jquery-ui@1.11.2" data-semver="1.11.2" src="//code.jquery.com/ui/1.11.2/jquery-ui.js"></script>*@
+@*<script data-require="angular.js@1.5.8" data-semver="1.5.8" src="https://code.angularjs.org/1.6.6/angular.js"></script>*@
+<script src="~/Scripts/jquery-ui-1.10.0.min.js"></script>
+<script src="~/Scripts/angular.min.js"></script>
+<script>
+    var app = angular.module('MyModule', []);
+
+    app.directive('autoComplete', function ($timeout) {
+        return function (scope, iElement, iAttrs) {
+            iElement.autocomplete({
+                source: scope[iAttrs.uiItems],
+                select: function () {
+                    $timeout(function () {
+                        iElement.trigger('input');
+                    }, 0);
+                }
+            });
+        };
+    }).controller('DefaultCtrl', function ($scope) {
+        $scope.names = ["john", "bill", "charlie", "robert", "alban", "oscar", "marie", "celine", "brad", "drew", "rebecca", "michel", "francis", "jean", "paul", "pierre", "nicolas", "alfred", "gerard", "louis", "albert", "edouard", "benoit", "guillaume", "nicolas", "joseph"];
+    });
+</script>
+
+<div ng-app='MyModule'>
+    <div ng-controller='DefaultCtrl'>
+        <input auto-complete ui-items="names" ng-model="selected">
+        selected = {{selected}}
+    </div>
+</div>
+
+
+
+

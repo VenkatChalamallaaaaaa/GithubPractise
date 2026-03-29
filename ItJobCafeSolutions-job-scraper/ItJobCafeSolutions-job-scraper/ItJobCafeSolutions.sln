@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30611.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItjobCafeApi", "ItjobCafeApi\ItjobCafeApi.csproj", "{58CF78F5-0240-423F-B83C-B3766886B85E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItjobCafeDashboard", "ItjobCafeDashboard\ItjobCafeDashboard.csproj", "{A0BA3164-FA79-417C-A2CB-894D539DDD0F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ItjobCafeApp", "ItjobCafeApp\ItjobCafeApp.csproj", "{06FAF8EE-88D1-4C10-9F22-962F6BCF34AD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jobs4AllApp", "Jobs4AllApp\Jobs4AllApp.csproj", "{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58CF78F5-0240-423F-B83C-B3766886B85E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58CF78F5-0240-423F-B83C-B3766886B85E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58CF78F5-0240-423F-B83C-B3766886B85E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58CF78F5-0240-423F-B83C-B3766886B85E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0BA3164-FA79-417C-A2CB-894D539DDD0F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0BA3164-FA79-417C-A2CB-894D539DDD0F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0BA3164-FA79-417C-A2CB-894D539DDD0F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0BA3164-FA79-417C-A2CB-894D539DDD0F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{06FAF8EE-88D1-4C10-9F22-962F6BCF34AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06FAF8EE-88D1-4C10-9F22-962F6BCF34AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06FAF8EE-88D1-4C10-9F22-962F6BCF34AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06FAF8EE-88D1-4C10-9F22-962F6BCF34AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {742CE72A-D289-4704-8922-0F59BD95B3A0}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 5
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/vamsani
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = ItjobCafeApi\\ItjobCafeApi.csproj
+		SccProjectName1 = ItjobCafeApi
+		SccLocalPath1 = ItjobCafeApi
+		SccProjectUniqueName2 = ItjobCafeApp\\ItjobCafeApp.csproj
+		SccProjectName2 = ItjobCafeApp
+		SccLocalPath2 = ItjobCafeApp
+		SccProjectUniqueName3 = ItjobCafeDashboard\\ItjobCafeDashboard.csproj
+		SccProjectName3 = ItjobCafeDashboard
+		SccLocalPath3 = ItjobCafeDashboard
+		SccProjectUniqueName4 = Jobs4AllApp\\Jobs4AllApp.csproj
+		SccProjectName4 = Jobs4AllApp
+		SccLocalPath4 = Jobs4AllApp
+	EndGlobalSection
+EndGlobal

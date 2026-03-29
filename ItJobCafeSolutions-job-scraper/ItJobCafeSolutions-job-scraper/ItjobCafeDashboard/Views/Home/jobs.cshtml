@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html ng-app="JobApp">
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    @*<script src="~/Scripts/angular.js"></script>*@
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.min.js"></script>
+
+    <script src="~/Scripts/dirPagination.js"></script>
+
+
+    <script src="~/NgScripts/Jobs/AppModule.js"></script>
+    <script src="~/NgScripts/Jobs/Controller.js"></script>
+   
+
+
+
+</head>
+
+<body ng-controller="JobCtl">
+    <div class="row">
+        <h3>DASHBOARD JOBS</h3> 
+    </div>
+    <div class="row">
+    <table>
+        <tr>
+
+            <td>
+                &nbsp;&nbsp;&nbsp;
+                <select name="users" class="box" ng-model="userSelect">
+
+                    <option value="">--Select Job Board--</option>
+
+                    <option ng-repeat="option in arrlist" value="{{option.userid}}">{{option.name}}  </option>
+
+                </select>
+            </td>
+
+
+
+            <td>
+                &nbsp;&nbsp;&nbsp;
+                <select name="sorts" class="box" ng-model="sortSelect">
+
+                    <option value="">--Sort Order--</option>
+
+                    <option ng-repeat="option in sortlist" value="{{option.userid}}">{{option.name}}  </option>
+
+                </select>
+            </td>
+
+            <td>
+                &nbsp;&nbsp;&nbsp;
+                <input name="Search" ng-model="Searchbox" />
+                <input type="button" value="Search" ng-click="getdetails()" />
+
+            </td>
+
+
+        </tr>
+    </table>
+      
+
+    </div>
+   
+    <hr />
+    <div>
+        <table class="table table-striped w-auto">
+            <tr>
+                <th scope="row">
+                    JobID
+                </th>
+                <th>
+                    Title
+                </th>
+                <th>
+                    Company
+                </th>
+
+                <th>
+                    City
+                </th>
+                <th>
+                    State
+                </th>
+                <th>
+                    CPA
+                </th>
+
+                <th>
+                    Posted Date
+                </th>
+
+                <th>
+                    Published Date
+                </th>
+                <th>View Options</th>
+            </tr>
+            <tr dir-paginate="job in jobs | itemsPerPage: 20">
+
+                <td>
+                    <b>  {{job.ID }}   </b>
+                </td>
+                <td>
+                    {{job.Title }}
+
+                </td>
+
+                <td>
+                    {{job.Company}}
+                </td>
+
+                <td>
+                    {{job.City}}
+                </td>
+
+                <td>
+                    {{job.State}}
+                </td>
+                <td>
+                    {{job.CPA}}
+                </td>
+
+                <td style="width:100px">
+                    {{job.PostedDate }}
+                </td>
+
+                <td style="width:100px">
+                    {{job.PublishedDate}}
+                </td>
+
+
+                <td style="width:80px">
+                    <a ng-href='{{job.Url}}' target="_blank">
+                        view Job
+                    </a>
+                </td>
+
+
+            </tr>
+
+
+
+
+
+
+        </table>
+        <dir-pagination-controls max-size="5"
+                                 direction-links="true"
+                                 boundary-links="true">
+        </dir-pagination-controls>
+    </div>
+
+
+
+</body>
+
+</html>
+
+
+<style>
+
+    .backdrop {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1040;
+        overflow: hidden;
+        outline: 0;
+        background: grey;
+        opacity: 0.5;
+    }
+
+    .modal-window {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1050;
+        overflow: hidden;
+        outline: 0;
+    }
+
+    .modal {
+        position: relative;
+        width: 600px;
+        height: 300px;
+        margin: 30px auto;
+        background: white;
+    }
+
+    .box {
+        font-size: 16px;
+        width: 300px;
+        margin: 20px auto;
+        color:#ff0000
+    }
+
+
+
+</style>

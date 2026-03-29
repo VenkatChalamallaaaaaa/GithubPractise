@@ -1,0 +1,154 @@
+﻿@model ItjobCafeDashboard.Models.MatchedTalent
+@{ 
+    System.Text.StringBuilder emaillist=new System.Text.StringBuilder();
+    System.Text.StringBuilder phonelist=new System.Text.StringBuilder();
+
+    System.Text.StringBuilder expertiselist = new System.Text.StringBuilder();
+
+    foreach (var item in Model.profile_data.profile_emails)
+    {
+        emaillist.Append(item.email+",");
+    }
+
+    foreach (var item in Model.profile_data.profile_expertises)
+    {
+        expertiselist.Append(item.ToString() + ",");
+    }
+
+
+
+} 
+
+@*<div class="row">*@
+<div class="container">
+    <div class="row ">
+        <div class="col-md-12">
+            <div class="card shadow-sm frame ">
+                <div class="card-body text-center ">
+                    <h3 class="card-title">@Model.profile_data.profile_full_name</h3>
+                    <p class="text-muted">@Model.profile_data.profile_headline</p>
+
+                    <hr>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="subheading">Personal Details </div>
+                            <table class="table table-bordered">
+                                <tr><td class="label1"> Email</td> <td> @emaillist.ToString()</td><td class="label1">Phone:</td><td class="label2">@phonelist.ToString()</td>  </tr>
+                                <tr><td class="label1">Address:</td> <td class="label2">@Model.profile_data.profile_address.formatted_address</td> </tr>
+
+                            </table>
+
+                        </div>
+                        <div class="col-md-12">
+                            <div class="subheading">Expertise/Skill Set Details </div>
+
+                           
+                                <table class="table table-bordered">
+                                    <tr><td colspan="4"> @expertiselist.ToString()</td>  </tr>
+                                  
+                                </table>
+                            
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="subheading">Educational Details </div>
+
+                            @foreach (var item in Model.resume_data.educations)
+                            {
+                                <table class="table table-bordered">
+                                    <tr><td class="label1"> Diploma</td> <td> @item.diploma</td> <td colspan="2"></td> </tr>
+                                    <tr><td class="label1">Educational Establishment:</td> <td class="label2"> @item.educational_establishment</td> <td class="label1">Specialization:</td><td class="label2">@item.specialization</td> </tr>
+                                    <tr><td class="label1">Start Date:</td> <td> @item.start_date</td> <td class="label1">End Date</td><td class="label2">@item.end_date</td> </tr>
+
+                                </table>
+                            }
+                        </div>
+                        <div class="col-md-12">
+                            <div class="subheading">Experience Details </div>
+
+                            @foreach (var item in Model.resume_data.experiences)
+                            {
+                                <table class="table table-bordered">
+                                    <tr><td class="label1"> Job Title</td> <td> @item.job_title.ToString()</td> <td colspan="2"></td> </tr>
+                                    <tr><td class="label1">Company Name:</td> <td class="label2"> @item.company_name</td> <td class="label1">Company Industry:</td><td class="label2">@item.company_industry</td> </tr>
+                                    <tr><td class="label1">Start Date:</td> <td> @item.start_date</td> <td class="label1">End Date</td><td class="label2">@item.end_date</td> </tr>
+
+                                </table>
+                            }
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+                    <hr>
+
+                    <h5>Social Profiles</h5>
+                    <div class="d-flex justify-content-center gap-3">
+                        @foreach (var item in Model.profile_data.profile_social_links)
+                        {
+                            <table>
+                                <tr> <td> @item.name</td> <td> <a href='@item.url' class="btn btn-outline-primary"><i class="bi bi-facebook">  </i> @item.url </a></td></tr>
+                            </table>
+
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*</div>*@
+
+<style>
+    #table {
+        display: table;
+        padding: 5px;
+    }
+
+    .tr {
+        display: table-row;
+        padding: 5px;
+    }
+
+    .label1 {
+        display: table-cell;
+        padding: 5px;
+        width: 200px;
+        border: #000000 solid 2px;
+        margin: 5px;
+        color: #0094ff;
+        font-size: 12px;
+        font-weight: 600
+    }
+
+    .frame {
+        padding: 1px;
+        margin-top: 10px;
+        border: #0094ff solid 1px;
+        background-color: #f6ffff;
+    }
+
+    .label2 {
+        display: table-cell;
+        padding: 5px;
+        width: 400px;
+        border: #000000 solid 2px;
+        margin: 5px;
+        font-size: 12px;
+        font-weight: 800
+    }
+
+    .subheading {
+        padding: 5px;
+        color: brown;
+        font-size: 16px;
+        font-weight: 800
+    }
+</style>

@@ -1,0 +1,141 @@
+﻿@model Jobs4AllApp.Models.JobPostModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Resume Upload";
+}
+
+
+
+
+
+<div class="container">
+
+
+    @using (Html.BeginForm("SingleJobPost", "JobPost", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+    {
+        @Html.AntiForgeryToken()
+
+
+            <div class="panel-body j4aform-background">
+
+                <div class="panel-heading ">
+                    <div style="text-align:center"> <h1><b>Job Posting</b></h1></div>
+                </div>
+
+                @Html.ValidationSummary("", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.JobTitle, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.JobLocation, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.JobLocation, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.JobType, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.DropDownList("JobType", Model.JobCategories,  new { @class = "col-md-4 control-label" , data_placeholder = "Select a State..." })
+                        @Html.ValidationMessageFor(model => model.JobType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Description, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextAreaFor(model => model.Description, 10, 40, htmlAttributes: new { style = "width: 100%; max-width: 100%;" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CompanyName, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.CompanyName, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CompanyLogo, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.CompanyLogo, new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.CompanyUrl, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextBoxFor(m => m.CompanyUrl, new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.HowToApply, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.RadioButtonFor(x => x.HowToApply, "Email", new { @class = "redio" }) Apply By Email
+                        @Html.RadioButtonFor(x => x.HowToApply, "Url", new { @class = "redio" }) Apply By Url
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.OtherInstructions, new { @class = "col-md-4 control-label" })
+                    <div class="col-md-8">
+                        @Html.TextAreaFor(model => model.OtherInstructions, 5, 20, htmlAttributes: new { style = "width: 100%; max-width: 100%;" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.HiddenFor(m => m.UserName, new { htmlAttributes = new { @class = "form-control" } })
+
+
+                </div>
+
+
+
+                <div class="panel-heading">
+                    <h2 class="panel-title   text-right"><input type="submit" value="Continue" class="btn btn-primary btn-sm" /></h2>
+                </div>
+
+
+            </div>
+
+
+
+
+
+
+            }
+
+        </div>
+
+    <style>
+        .imgsize {
+            width: 60%;
+            height: 50%;
+        }
+
+
+        .j4aform {
+            margin: 0px auto 0px auto;
+            width: 900px;
+        }
+
+        .j4aform-background {
+            background-color: #f8f8f8
+        }
+
+        .redio {
+            margin: 2px;
+            width: 10px;
+            font: 500;
+        }
+    </style>
+

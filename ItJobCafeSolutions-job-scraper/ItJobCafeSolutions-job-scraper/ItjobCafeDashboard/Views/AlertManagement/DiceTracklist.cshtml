@@ -1,0 +1,132 @@
+﻿@model ItjobCafeDashboard.Models.DiceTrackModel
+
+@{
+    ViewBag.Title = "DiceTracklist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="container">
+    <div class="row">
+        <div class="text-center">  <h2>DiceTracklist</h2>  </div> <h4>  <a href='..//AlertManagement/DiceTracker'> Add New Job </a></h4>
+    </div>
+    <div class="row">
+        <table class="table table-striped w-auto">
+            <tr>
+                <th scope="row">
+                    Slot No
+                </th>
+                <th>
+                    Job ID
+                <th>
+                    job Title
+                </th>
+
+                <th>
+                    Posted By
+                </th>
+
+                <th>
+                    Posted Date
+                </th>
+
+                <th>
+                   Clicks #
+                </th>
+                <th>
+                    Status
+
+                </th>
+                <th>View Options</th>
+            </tr>
+
+            @foreach (var job in Model.Models)
+            {
+
+                if (job.Status == "Active")
+                {
+
+            <tr style='background-color: #f0f8e8'>
+
+                <td>
+                    <b>  @job.SNo   </b>
+                </td>
+                <td>
+                    <a href='@job.url' target="_blank">  @job.JobId   </a>
+                </td>
+
+                <td>
+                    @job.JobTitle - @job.City @job.State
+                </td>
+
+
+                <td>
+                    @job.UploadBy
+                </td>
+                <td>
+                    @job.LASTUPDATE
+                </td>
+                <td>
+                    <b>   </b>
+                </td>
+                <td>
+                    <b>  @job.Status   </b>
+                </td>
+
+                <td>
+                    <b> <a href="..\\AlertManagement\EditDiceTracker?sno=@job.SNo"> Edit</a>  </b>
+                </td>
+
+
+            </tr>
+                }
+
+                else
+
+                {
+
+                    <tr style='background-color: #faf1c4'>
+
+                        <td>
+                            <b>  @job.SNo   </b>
+                        </td>
+                        <td>
+                            <b>  @job.JobId   </b>
+                        </td>
+
+                        <td>
+                            <b>  @job.JobTitle - @job.City @job.State  </b>
+                        </td>
+
+
+                        <td>
+                            <b>  @job.UploadBy   </b>
+                        </td>
+                        <td>
+                            <b>  @job.LASTUPDATE   </b>
+                        </td>
+                        <td>
+                            <b>   </b>
+                        </td>
+
+                        <td>
+                            <b>  @job.Status   </b>
+                        </td>
+                        <td>
+                            <b> <a href="..\\AlertManagement\EditDiceTracker?sno=@job.SNo"> Edit</a>  </b>
+                        </td>
+
+
+                    </tr>
+
+
+                }
+            }
+
+
+
+
+
+        </table>
+    </div>
+</div>
+
+

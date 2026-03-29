@@ -1,0 +1,450 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{58CF78F5-0240-423F-B83C-B3766886B85E}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ItjobCafeApi</RootNamespace>
+    <AssemblyName>ItjobCafeApi</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>
+    </IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>
+    </IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>
+    </IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode>
+    </IISExpressUseClassicPipelineMode>
+    <Use64BitIISExpress />
+    <UseGlobalApplicationHostFile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=4.9.4.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Autofac.4.9.4\lib\net45\Autofac.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Autofac.Integration.WebApi, Version=4.3.1.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Autofac.WebApi2.4.3.1\lib\net45\Autofac.Integration.WebApi.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Chsword.JDynamic, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\JDynamic.1.2.0.0\lib\net\Chsword.JDynamic.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper, Version=1.50.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\dapper_net40.1.0.3\lib\net40\Dapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Dapper.Contrib, Version=1.50.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\dapper_net40.1.0.3\lib\net40\Dapper.Contrib.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.3\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.3\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.2.0.20126.16343\lib\net40\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Extensions, Version=2.2.29.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.Formatting.Extension.5.2.3.0\lib\System.Net.Http.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.9\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Primitives, Version=4.2.29.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.Formatting.Extension.5.2.3.0\lib\System.Net.Http.Primitives.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.2.0.20126.16343\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Cors, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Cors.5.2.9\lib\net45\System.Web.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.Helpers.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.9\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Cors, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Cors.5.2.9\lib\net45\System.Web.Http.Cors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.0.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.0.0\lib\net45\System.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.0.0\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.0.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease, Version=1.5.2.14234, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="obj\" />
+    <Folder Include="OrganicData\" />
+    <Folder Include="Views\BlogsPost\" />
+    <Folder Include="Views\Default\" />
+    <Folder Include="Views\ProfileSearch\" />
+    <Folder Include="Views\ResumeSearch\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="AutofacConfig.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AlertManagementController.cs" />
+    <Compile Include="Controllers\BlogAdminController.cs" />
+    <Compile Include="Controllers\CurrentJobsController.cs" />
+    <Compile Include="Controllers\BlogsController.cs" />
+    <Compile Include="Controllers\EmailTrackController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ItjobsController.cs" />
+    <Compile Include="Controllers\JobboardController.cs" />
+    <Compile Include="Controllers\JobPostController.cs" />
+    <Compile Include="Controllers\JobsDetailController.cs" />
+    <Compile Include="Controllers\JobSearchController.cs" />
+    <Compile Include="Controllers\JobSeekerController.cs" />
+    <Compile Include="Controllers\JobsLogController.cs" />
+    <Compile Include="Controllers\JobsLoggerController.cs" />
+    <Compile Include="Controllers\PackagesController.cs" />
+    <Compile Include="Controllers\PaymentController.cs" />
+    <Compile Include="Controllers\ProfileSearchController.cs" />
+    <Compile Include="Controllers\ResumeManagementController.cs" />
+    <Compile Include="Controllers\ResumeSearchController.cs" />
+    <Compile Include="Controllers\SoftProController.cs" />
+    <Compile Include="Controllers\UnsubScribeController.cs" />
+    <Compile Include="Controllers\ValuesController.cs" />
+    <Compile Include="FeedsData\Entities\JobLog.cs" />
+    <Compile Include="FeedsData\Entities\JobsModel.cs" />
+    <Compile Include="FeedsData\IdentityManagement\ApplicationUserManager.cs" />
+    <Compile Include="FeedsData\IdentityManagement\SqlHelper.cs" />
+    <Compile Include="FeedsData\IdentityManagement\UserController.cs" />
+    <Compile Include="FeedsData\IdentityManagement\UserRoleController.cs" />
+    <Compile Include="FeedsData\IdentityStore\UserStore.cs" />
+    <Compile Include="FeedsData\Infrastracture\ConnectionFactory.cs" />
+    <Compile Include="FeedsData\Infrastracture\IConnectionFactory.cs" />
+    <Compile Include="FeedsData\Repositories\BlogsAdminRepository.cs" />
+    <Compile Include="FeedsData\Repositories\DashBoardRepository.cs" />
+    <Compile Include="FeedsData\Repositories\GetAllArticlesRepository.cs" />
+    <Compile Include="FeedsData\Repositories\GetArticleDetailsRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IBlogAdminRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IDashBoardRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IGetAllArticlesRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IGetArticlesDetailsRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IJobPostRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IJobSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IJobSeekerRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IProfileSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IResumeManagementRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IResumeSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\IUnsubScribeRepository.cs" />
+    <Compile Include="FeedsData\Repositories\JobPostRepository.cs" />
+    <Compile Include="FeedsData\Repositories\JobSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\JobSeekerRepository.cs" />
+    <Compile Include="FeedsData\Repositories\PaymentRepository\IPackagesRepository.cs" />
+    <Compile Include="FeedsData\Repositories\PaymentRepository\IPaymentRepository.cs" />
+    <Compile Include="FeedsData\Repositories\PaymentRepository\PackagesRepository.cs" />
+    <Compile Include="FeedsData\Repositories\PaymentRepository\PaymentRepository.cs" />
+    <Compile Include="FeedsData\Repositories\ProfileSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\ResumeManagementRepository.cs" />
+    <Compile Include="FeedsData\Repositories\ResumeSearchRepository.cs" />
+    <Compile Include="FeedsData\Repositories\UnsubScribeRepository.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helper\GlobalValuesClass.cs" />
+    <Compile Include="Helper\SecurityManager.cs" />
+    <Compile Include="Models\Blogs\BlogModel.cs" />
+    <Compile Include="Models\Blogs\BlogsAdminModel.cs" />
+    <Compile Include="Models\ContactModel.cs" />
+    <Compile Include="Models\CurrentDayJobs.cs" />
+    <Compile Include="Models\DashboardModel.cs" />
+    <Compile Include="Models\DiceTrackerModel.cs" />
+    <Compile Include="Models\EmailTrackModel.cs" />
+    <Compile Include="Models\IdentityManagement\ApplicationUser.cs" />
+    <Compile Include="Models\IdentityManagement\ParameterInfo.cs" />
+    <Compile Include="Models\IdentityManagement\RegisterBindingModel.cs" />
+    <Compile Include="Models\IdentityManagement\RoleInfo.cs" />
+    <Compile Include="Models\IdentityManagement\SecurityCheckModel.cs" />
+    <Compile Include="Models\IdentityManagement\UserInfo.cs" />
+    <Compile Include="Models\IdentityManagement\UserRoleInfo.cs" />
+    <Compile Include="Models\IdentityManagement\VerificationModel.cs" />
+    <Compile Include="Models\JobBoardModel.cs" />
+    <Compile Include="Models\JobDetail.cs" />
+    <Compile Include="Models\JobPostModel.cs" />
+    <Compile Include="Models\LogCompany.cs" />
+    <Compile Include="Models\PaymentManagement\ConfigurationModel.cs" />
+    <Compile Include="Models\RangeModel.cs" />
+    <Compile Include="Models\JobsClickModel.cs" />
+    <Compile Include="Models\JobSeekerModel.cs" />
+    <Compile Include="Models\JobsModel.cs" />
+    <Compile Include="Models\LiveJobModel.cs" />
+    <Compile Include="Models\LogModel.cs" />
+    <Compile Include="Models\PaymentManagement\PackagesModel.cs" />
+    <Compile Include="Models\PaymentManagement\PaymentModel.cs" />
+    <Compile Include="Models\ResumeManagement\ResumeTextModel.cs" />
+    <Compile Include="Models\ResumeManagement\ResumeUploadModel.cs" />
+    <Compile Include="Models\ProfilesSearchModel.cs" />
+    <Compile Include="Models\ResumeSearchModel.cs" />
+    <Compile Include="Models\RevenueSource.cs" />
+    <Compile Include="Models\SourceModel.cs" />
+    <Compile Include="Models\StateModel.cs" />
+    <Compile Include="Models\TrafficModel.cs" />
+    <Compile Include="Models\UnsubscribeModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Providers\BlogAdminProvider.cs" />
+    <Compile Include="Providers\DashBoardProvider.cs" />
+    <Compile Include="Providers\GetAllArticlesProvider.cs" />
+    <Compile Include="Providers\GetIndividualArticleDetailsProvider.cs" />
+    <Compile Include="Providers\IBlogAdminProvider.cs" />
+    <Compile Include="Providers\IDashBoardProvider.cs" />
+    <Compile Include="Providers\IGetAllArticlesProvider.cs" />
+    <Compile Include="Providers\IGetArticlesDetailsProvider.cs" />
+    <Compile Include="Providers\IJobPostProvider.cs" />
+    <Compile Include="Providers\IJobSearchProvider.cs" />
+    <Compile Include="Providers\IJobSeekerProvider.cs" />
+    <Compile Include="Providers\ILoggerProvider.cs" />
+    <Compile Include="Providers\IProfileSearchProvider.cs" />
+    <Compile Include="Providers\IResumeManagementProvider.cs" />
+    <Compile Include="Providers\IResumeSearchProvider.cs" />
+    <Compile Include="Providers\IUnSubScribeProvider.cs" />
+    <Compile Include="Providers\JobPostProvider.cs" />
+    <Compile Include="Providers\JobSearchProvider.cs" />
+    <Compile Include="Providers\JobSeekerProvider.cs" />
+    <Compile Include="Providers\LoggerProvider.cs" />
+    <Compile Include="Providers\PaymentProvider\IPackagesProvider.cs" />
+    <Compile Include="Providers\PaymentProvider\IPaymentProvider.cs" />
+    <Compile Include="Providers\PaymentProvider\PackagesProvider.cs" />
+    <Compile Include="Providers\PaymentProvider\PaymentProvider.cs" />
+    <Compile Include="Providers\ProfileSearchProvider.cs" />
+    <Compile Include="Providers\ResumeManagementProvider.cs" />
+    <Compile Include="Providers\ResumeSearchProvider.cs" />
+    <Compile Include="Providers\UnsubScribeProvider.cs" />
+    <Compile Include="SecurityProvider\SecurityContext.cs" />
+    <Compile Include="TokenVerification.cs" />
+    <Compile Include="Utilities\EnumUserStatus.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Autofac.dll" />
+    <Content Include="bin\Autofac.Integration.WebApi.dll" />
+    <Content Include="bin\Dapper.Contrib.dll" />
+    <Content Include="bin\Dapper.dll" />
+    <Content Include="bin\ItjobCafeApi.dll" />
+    <Content Include="bin\ItjobCafeApi.pdb" />
+    <Content Include="bin\Microsoft.Web.Infrastructure.dll" />
+    <Content Include="bin\System.Net.Http.Formatting.dll" />
+    <Content Include="bin\System.Web.Helpers.dll" />
+    <Content Include="bin\System.Web.Http.dll" />
+    <Content Include="bin\System.Web.Http.WebHost.dll" />
+    <Content Include="bin\System.Web.Mvc.dll" />
+    <Content Include="bin\System.Web.Optimization.dll" />
+    <Content Include="bin\System.Web.Razor.dll" />
+    <Content Include="bin\System.Web.WebPages.Deployment.dll" />
+    <Content Include="bin\System.Web.WebPages.dll" />
+    <Content Include="bin\System.Web.WebPages.Razor.dll" />
+    <Content Include="bin\WebGrease.dll" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Models\DashboardModel.html" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\date.js" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Jobs4AllApp\Jobs4AllApp.csproj">
+      <Project>{9C0629EE-9445-4AA7-9976-5AB4CB73ED8E}</Project>
+      <Name>Jobs4AllApp</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\ItjobCafeApi.dll.config" />
+    <Content Include="packages.config" />
+    <None Include="Project_Readme.html" />
+    <None Include="Properties\PublishProfiles\api.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <Content Include="Scripts\date.js.map" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>60848</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:60848/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

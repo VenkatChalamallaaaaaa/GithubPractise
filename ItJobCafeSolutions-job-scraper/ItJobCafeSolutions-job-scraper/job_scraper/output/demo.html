@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Jobs | ITJobCafe - Home Page for IT Professionals</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css">
+  <link href="https://fonts.googleapis.com/css?family=Ubuntu:400,700" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      background: #fff;
+    }
+    a { color: #007bff; }
+    a:hover { color: #0056b3; text-decoration: underline; }
+
+    /* Navbar */
+    .navbar { border-bottom: 3px solid #007bff; }
+    .navbar-brand-title {
+      font-weight: bold;
+      font-family: 'Ubuntu', sans-serif;
+      font-size: 22px;
+      color: #004371;
+      line-height: 1;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 67, 113, 0.16);
+    }
+    .navbar-brand-tagline {
+      color: red;
+      font-size: 11px;
+      display: block;
+      font-family: Arial, sans-serif;
+      font-weight: normal;
+    }
+    .compare-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+      color: #004371;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .demo-banner {
+      background: linear-gradient(90deg, #f0f6ff 0%, #ffffff 100%);
+      border: 1px solid #cfe0f5;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-banner-copy strong {
+      color: #004371;
+      display: block;
+      font-size: 14px;
+    }
+    .demo-banner-copy span {
+      color: #4c5b66;
+      font-size: 12px;
+    }
+
+    /* CSS classes matching itjobcafe.com */
+    .Title { color: red; font-family: arial; }
+    .Company { color: #ff6a00; font-family: arial; font-size: 16px; }
+    .postedOn { color: green; }
+    .RightKey { text-align: right; color: #044676; font-size: 20px; }
+
+    /* Search box */
+    .search-box {
+      background: #eee;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* Accordion / sidebar filters */
+    .accordion-btn {
+      background-color: #e0e6eb;
+      color: #004371;
+      font-weight: 700;
+      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px;
+      cursor: pointer;
+      border-bottom: 2px solid #007bff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .accordion-btn:hover { background-color: #d0dae2; }
+    .accordion-btn .toggle-icon {
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .accordion-content {
+      display: none;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: none;
+      padding: 0;
+      margin-bottom: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .accordion-content.open { display: block; }
+    .filter-item {
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #333;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .filter-item:hover { background: #f0f6ff; color: #007bff; }
+    .filter-item.active { background: #007bff; color: #fff; }
+    .filter-item.active:hover { background: #0056b3; }
+    .filter-badge { font-size: 11px; color: #888; }
+    .filter-item.active .filter-badge { color: #cce; }
+
+    /* Sort radio */
+    .sort-item {
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #f0f0f0;
+      margin: 0;
+    }
+    .sort-item:hover { background: #f0f6ff; }
+    .sort-item input { cursor: pointer; }
+
+    /* Active filter tags */
+    .active-filters { margin-bottom: 10px; }
+    .filter-tag {
+      display: inline-block;
+      background: #007bff;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin: 2px;
+      cursor: pointer;
+    }
+    .filter-tag:hover { background: #0056b3; }
+
+    /* Job table */
+    .job-table { width: 100%; }
+    .job-row td { padding: 10px 8px; vertical-align: top; border-top: 1px solid #dee2e6; }
+    .job-row:hover { background-color: #f8f9fa; cursor: pointer; }
+    .job-title-link { font-size: 15px; font-weight: 600; color: #007bff; text-decoration: none; }
+    .job-title-link:hover { color: #0056b3; text-decoration: underline; }
+    .job-company { color: #ff6a00; font-family: arial; font-size: 14px; font-weight: 600; }
+    .job-location { color: #555; font-size: 13px; }
+    .job-posted { color: green; font-size: 12px; }
+    .job-snippet { color: #444; font-size: 13px; margin-top: 4px; }
+    .job-type-badge {
+      display: inline-block;
+      background: #e8f4e8;
+      color: #2d7a2d;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #b8d8b8;
+      margin-left: 6px;
+    }
+    .salary-badge {
+      display: inline-block;
+      background: #fff3e0;
+      color: #e65100;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #ffcc80;
+      margin-left: 4px;
+    }
+
+    /* Expanded job detail */
+    .job-detail-row td {
+      padding: 15px 20px;
+      background: #f9fbff;
+      border-bottom: 2px solid #007bff;
+    }
+    .job-detail-row { display: none; }
+    .job-detail-row.expanded { display: table-row; }
+    .job-detail-content { max-height: 400px; overflow-y: auto; font-size: 13px; line-height: 1.6; }
+    .job-detail-content h1, .job-detail-content h2, .job-detail-content h3 { font-size: 15px; color: #004371; }
+    .job-detail-content ul { padding-left: 20px; }
+
+    /* Pagination */
+    .pagination { justify-content: center; margin-top: 20px; }
+
+    /* Right sidebar */
+    .right-sidebar { font-size: 13px; color: #333; }
+    .stat-box {
+      background: #f0f6ff;
+      border: 1px solid #cce;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .stat-box .stat-num { font-size: 28px; font-weight: bold; color: #004371; display: block; }
+    .stat-box .stat-label { font-size: 12px; color: #666; }
+
+    /* Footer */
+    footer {
+      background: #343a40;
+      color: #fff;
+      border-top: 3px solid #007bff;
+      padding: 20px 0 15px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    footer a { color: #adb5bd; font-size: 22px; margin: 0 8px; }
+    footer a:hover { color: #fff; }
+    .footer-social { margin-bottom: 10px; }
+    .footer-copy { font-size: 12px; color: #adb5bd; }
+
+    /* Results count */
+    .results-count { font-size: 14px; color: #555; margin-bottom: 8px; }
+    .results-count strong { color: #004371; }
+
+    /* Breadcrumb */
+    .breadcrumb { background: transparent; padding: 8px 0; margin-bottom: 10px; font-size: 13px; }
+    .breadcrumb-item + .breadcrumb-item::before { content: "/"; }
+
+    /* Sidebar section heading */
+    .sidebar-section { margin-bottom: 4px; }
+
+    /* Scrollable filter lists */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      .navbar-brand-title { font-size: 18px; }
+      .accordion-content { max-height: 150px; }
+      .demo-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <span class="brand-lockup">
+        <img class="brand-logo" src="../../Jobs4AllApp/Images/It-icon.png" alt="ITJobCafe logo">
+        <span>
+          <span class="navbar-brand-title">ITJobCafe</span>
+          <span class="navbar-brand-tagline">Home page for IT Professionals</span>
+        </span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item active"><a class="nav-link" href="#">Job Search <span class="sr-only">(current)</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Remote Jobs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Post Resume</a></li>
+      </ul>
+      <div class="d-flex">
+        <a href="index.html" class="compare-link">Compare demos</a>
+        <a href="#" class="btn btn-outline-primary mr-2">Register</a>
+        <a href="#" class="btn btn-outline-primary">Log In</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Main content -->
+<div class="container-fluid" style="padding: 15px 20px;">
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Jobs</li>
+    </ol>
+  </nav>
+
+  <!-- Search box -->
+  <div class="demo-banner">
+    <div class="demo-banner-copy">
+      <strong>Legacy-style demo</strong>
+      <span>Classic directory layout with tighter filters, denser results, and familiar job board conventions.</span>
+    </div>
+    <a href="index.html" class="btn btn-outline-primary btn-sm">Open comparison</a>
+  </div>
+
+  <div class="search-box">
+    <div class="row align-items-center">
+      <div class="col-md-5 mb-2 mb-md-0">
+        <input type="text" id="keywordInput" class="form-control" placeholder="Keywords (title, skills, company...)">
+      </div>
+      <div class="col-md-4 mb-2 mb-md-0">
+        <input type="text" id="locationInput" class="form-control" placeholder="Location (city or state)">
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-primary btn-block" id="searchBtn" style="background-color: #007bff;">
+          <i class="fas fa-search"></i> Search Jobs
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active filter tags -->
+  <div class="active-filters" id="activeFilters"></div>
+
+  <!-- Three-column layout -->
+  <div class="row">
+
+    <!-- Left sidebar -->
+    <div class="col-lg-2 col-md-3">
+
+      <!-- Sort By -->
+      <div class="sidebar-section">
+        <button class="accordion-btn" onclick="toggleAccordion('sort-panel', this)">
+          SORT BY <span class="toggle-icon">-</span>
+        </button>
+        <div class="accordion-content open" id="sort-panel">
+          <label class="sort-item">
+            <input type="radio" name="sortBy" value="relevance" checked onchange="applyFilters()"> Relevance
+          </label>
+          <label class="sort-item">
+            <input type="radio" name="sortBy" value="date" onchange="applyFilters()"> Date
+          </label>
+        </div>
+      </div>
+
+      <!-- Companies -->
+      <div class="sidebar-section">
+        <button class="accordion-btn" onclick="toggleAccordion('company-panel', this)">
+          COMPANIES <span class="toggle-icon">+</span>
+        </button>
+        <div class="accordion-content" id="company-panel"></div>
+      </div>
+
+      <!-- States -->
+      <div class="sidebar-section">
+        <button class="accordion-btn" onclick="toggleAccordion('state-panel', this)">
+          STATES <span class="toggle-icon">+</span>
+        </button>
+        <div class="accordion-content" id="state-panel"></div>
+      </div>
+
+      <!-- Cities -->
+      <div class="sidebar-section">
+        <button class="accordion-btn" onclick="toggleAccordion('city-panel', this)">
+          CITIES <span class="toggle-icon">+</span>
+        </button>
+        <div class="accordion-content" id="city-panel"></div>
+      </div>
+
+      <!-- Job Type -->
+      <div class="sidebar-section">
+        <button class="accordion-btn" onclick="toggleAccordion('type-panel', this)">
+          JOB TYPE <span class="toggle-icon">+</span>
+        </button>
+        <div class="accordion-content" id="type-panel"></div>
+      </div>
+
+    </div>
+
+    <!-- Main content -->
+    <div class="col-lg-8 col-md-6">
+      <div class="results-count" id="resultsCount"></div>
+      <div id="jobsContainer">
+        <table class="table table-hover job-table" id="jobsTable">
+          <tbody id="jobsTbody">
+            <tr><td style="text-align:center; padding:40px; color:#888;">Loading jobs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav id="paginationContainer">
+        <ul class="pagination" id="pagination"></ul>
+      </nav>
+    </div>
+
+    <!-- Right sidebar -->
+    <div class="col-lg-2 col-md-3">
+      <div class="right-sidebar">
+        <div class="stat-box">
+          <span class="stat-num RightKey" id="totalJobsStat">-</span>
+          <span class="stat-label">Total Jobs</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num RightKey" id="companiesStat">-</span>
+          <span class="stat-label">Companies</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num RightKey" id="statesStat">-</span>
+          <span class="stat-label">States</span>
+        </div>
+        <div class="stat-box" style="margin-top: 15px; background: #fff3e0; border-color: #ffcc80;">
+          <div style="font-size: 12px; color: #e65100; font-weight: bold; margin-bottom: 6px;">Post a Job</div>
+          <a href="#" class="btn btn-sm btn-warning btn-block" style="font-size: 11px;">Get Started</a>
+        </div>
+        <div style="margin-top: 15px; font-size: 11px; color: #666; text-align: center; line-height: 1.6;">
+          <strong style="color: #004371;">IT Job Alerts</strong><br>
+          Get new IT jobs delivered to your inbox.<br>
+          <a href="#" style="font-size: 11px;">Subscribe free</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /row -->
+</div><!-- /container -->
+
+<!-- Footer -->
+<footer>
+  <div class="footer-social">
+    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+  </div>
+  <div class="footer-copy">Copyright 2025 ITJobCafe. All rights reserved.</div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  // ── State ──────────────────────────────────────────────────────────────────
+  var allJobs = [];
+  var filteredJobs = [];
+  var currentPage = 1;
+  var JOBS_PER_PAGE = 20;
+  var expandedIndex = null; // global index into filteredJobs
+
+  var activeFilters = {
+    keyword: '',
+    location: '',
+    company: '',
+    state: '',
+    city: '',
+    jobType: ''
+  };
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  function stripHtml(html) {
+    if (!html) return '';
+    var decoded = html
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
+    return decoded.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function relativeTime(dateStr) {
+    if (!dateStr) return '';
+    var d = new Date(dateStr);
+    var now = new Date();
+    var diff = Math.floor((now - d) / 1000);
+    if (isNaN(diff)) return '';
+    if (diff < 0) diff = 0;
+    if (diff < 60) return 'just now';
+    if (diff < 3600) { var m = Math.floor(diff / 60); return m + ' minute' + (m > 1 ? 's' : '') + ' ago'; }
+    if (diff < 86400) { var h = Math.floor(diff / 3600); return h + ' hour' + (h > 1 ? 's' : '') + ' ago'; }
+    if (diff < 2592000) { var dy = Math.floor(diff / 86400); return dy + ' day' + (dy > 1 ? 's' : '') + ' ago'; }
+    if (diff < 31536000) { var mo = Math.floor(diff / 2592000); return mo + ' month' + (mo > 1 ? 's' : '') + ' ago'; }
+    var yr = Math.floor(diff / 31536000); return yr + ' year' + (yr > 1 ? 's' : '') + ' ago';
+  }
+
+  function countBy(jobs, field) {
+    var counts = {};
+    jobs.forEach(function (j) {
+      var val = (j[field] || '').trim();
+      if (val) { counts[val] = (counts[val] || 0) + 1; }
+    });
+    return counts;
+  }
+
+  function sortedEntries(obj) {
+    return Object.keys(obj).map(function (k) { return [k, obj[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; });
+  }
+
+  function escAttr(s) { return (s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function escHtml(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // ── Accordion ──────────────────────────────────────────────────────────────
+
+  window.toggleAccordion = function (panelId, btn) {
+    var panel = document.getElementById(panelId);
+    var icon = btn.querySelector('.toggle-icon');
+    if (panel.classList.contains('open')) {
+      panel.classList.remove('open');
+      icon.textContent = '+';
+    } else {
+      panel.classList.add('open');
+      icon.textContent = '-';
+    }
+  };
+
+  // ── Filter panels ──────────────────────────────────────────────────────────
+
+  function renderFilterPanel(panelId, counts, filterKey) {
+    var panel = document.getElementById(panelId);
+    var entries = sortedEntries(counts);
+    if (!entries.length) {
+      panel.innerHTML = '<div class="filter-item" style="color:#999; cursor:default;">No options</div>';
+      return;
+    }
+    var html = '';
+    entries.forEach(function (entry) {
+      var val = entry[0], cnt = entry[1];
+      var active = activeFilters[filterKey] === val;
+      html += '<div class="filter-item' + (active ? ' active' : '') + '" ' +
+              'onclick="setFilter(\'' + filterKey + '\',\'' + escAttr(val) + '\')">' +
+              '<span>' + escHtml(val) + '</span>' +
+              '<span class="filter-badge">' + cnt + '</span>' +
+              '</div>';
+    });
+    panel.innerHTML = html;
+  }
+
+  function renderJobTypePanel() {
+    var counts = countBy(allJobs, 'job_type');
+    var labels = { fulltime: 'Full Time', parttime: 'Part Time', contract: 'Contract',
+                   temporary: 'Temporary', internship: 'Internship', other: 'Other' };
+    var entries = sortedEntries(counts);
+    var panel = document.getElementById('type-panel');
+    var html = '';
+    entries.forEach(function (entry) {
+      var val = entry[0], cnt = entry[1];
+      var label = labels[val] || val;
+      var active = activeFilters['jobType'] === val;
+      html += '<div class="filter-item' + (active ? ' active' : '') + '" ' +
+              'onclick="setFilter(\'jobType\',\'' + escAttr(val) + '\')">' +
+              '<span>' + escHtml(label) + '</span>' +
+              '<span class="filter-badge">' + cnt + '</span>' +
+              '</div>';
+    });
+    panel.innerHTML = html || '<div class="filter-item" style="color:#999; cursor:default;">No options</div>';
+  }
+
+  function rebuildFilterPanels() {
+    renderFilterPanel('company-panel', countBy(allJobs, 'company'), 'company');
+    renderFilterPanel('state-panel', countBy(allJobs, 'state'), 'state');
+    renderFilterPanel('city-panel', countBy(allJobs, 'city'), 'city');
+    renderJobTypePanel();
+  }
+
+  // ── Active filter tags ─────────────────────────────────────────────────────
+
+  function renderActiveFilterTags() {
+    var container = document.getElementById('activeFilters');
+    var labelMap = { keyword: 'Keyword', location: 'Location', company: 'Company',
+                     state: 'State', city: 'City', jobType: 'Type' };
+    var html = '';
+    Object.keys(activeFilters).forEach(function (k) {
+      if (activeFilters[k]) {
+        html += '<span class="filter-tag" onclick="clearFilter(\'' + k + '\')">' +
+                labelMap[k] + ': ' + escHtml(activeFilters[k]) + ' &times;</span>';
+      }
+    });
+    container.innerHTML = html;
+  }
+
+  window.clearFilter = function (key) {
+    activeFilters[key] = '';
+    if (key === 'keyword') document.getElementById('keywordInput').value = '';
+    if (key === 'location') document.getElementById('locationInput').value = '';
+    currentPage = 1;
+    expandedIndex = null;
+    applyFilters();
+  };
+
+  // ── Filtering ──────────────────────────────────────────────────────────────
+
+  window.setFilter = function (key, val) {
+    activeFilters[key] = (activeFilters[key] === val) ? '' : val;
+    currentPage = 1;
+    expandedIndex = null;
+    applyFilters();
+  };
+
+  window.applyFilters = function () {
+    var kw = activeFilters.keyword.toLowerCase();
+    var loc = activeFilters.location.toLowerCase();
+    var sortRadio = document.querySelector('input[name="sortBy"]:checked');
+    var sortMode = sortRadio ? sortRadio.value : 'relevance';
+
+    filteredJobs = allJobs.filter(function (j) {
+      if (kw) {
+        var haystack = ((j.title || '') + ' ' + (j.company || '') + ' ' +
+                        stripHtml(j.brief_info || '') + ' ' + (j.salary || '')).toLowerCase();
+        if (haystack.indexOf(kw) === -1) return false;
+      }
+      if (loc) {
+        var locHay = ((j.city || '') + ' ' + (j.state || '')).toLowerCase();
+        if (locHay.indexOf(loc) === -1) return false;
+      }
+      if (activeFilters.company && j.company !== activeFilters.company) return false;
+      if (activeFilters.state && j.state !== activeFilters.state) return false;
+      if (activeFilters.city && j.city !== activeFilters.city) return false;
+      if (activeFilters.jobType && j.job_type !== activeFilters.jobType) return false;
+      return true;
+    });
+
+    if (sortMode === 'date') {
+      filteredJobs.sort(function (a, b) {
+        return new Date(b.posted_at || 0) - new Date(a.posted_at || 0);
+      });
+    }
+
+    currentPage = 1;
+    expandedIndex = null;
+    renderActiveFilterTags();
+    rebuildFilterPanels();
+    renderJobs();
+    renderPagination();
+    updateStats();
+  };
+
+  // ── Job row rendering ──────────────────────────────────────────────────────
+
+  function renderJobs() {
+    var tbody = document.getElementById('jobsTbody');
+    var countEl = document.getElementById('resultsCount');
+    var start = (currentPage - 1) * JOBS_PER_PAGE;
+    var pageJobs = filteredJobs.slice(start, start + JOBS_PER_PAGE);
+
+    countEl.innerHTML = '<strong>' + filteredJobs.length + '</strong> Jobs found';
+
+    if (!pageJobs.length) {
+      tbody.innerHTML = '<tr><td style="text-align:center; padding:40px; color:#888;">' +
+                        'No jobs match your search criteria. Try adjusting your filters.</td></tr>';
+      return;
+    }
+
+    var typeLabels = { fulltime: 'Full Time', parttime: 'Part Time', contract: 'Contract',
+                       temporary: 'Temporary', internship: 'Internship' };
+    var html = '';
+
+    pageJobs.forEach(function (job, idx) {
+      var globalIdx = start + idx;
+      var isExpanded = expandedIndex === globalIdx;
+      var snippet = stripHtml(job.brief_info || job.description || '');
+      if (snippet.length > 220) snippet = snippet.substring(0, 220) + '...';
+      var posted = relativeTime(job.posted_at);
+      var location = [job.city, job.state].filter(Boolean).join(', ');
+      var typeLabel = job.job_type ? (typeLabels[job.job_type] || job.job_type) : '';
+
+      // Job summary row
+      html += '<tr class="job-row" onclick="toggleJob(' + globalIdx + ')" ' +
+              (isExpanded ? 'style="background:#eef5ff;"' : '') + '>' +
+              '<td>' +
+              '<a class="job-title-link" href="' + escAttr(job.url) + '" target="_blank" ' +
+              'onclick="event.stopPropagation();">' + escHtml(job.title) + '</a>' +
+              (typeLabel ? '<span class="job-type-badge">' + escHtml(typeLabel) + '</span>' : '') +
+              (job.salary ? '<span class="salary-badge">' + escHtml(job.salary) + '</span>' : '') +
+              '<br>' +
+              '<span class="job-company">' + escHtml(job.company || '') + '</span>' +
+              (location ? '<span class="job-location"> &mdash; ' + escHtml(location) + '</span>' : '') +
+              '<br>' +
+              (posted ? '<span class="job-posted postedOn">' + escHtml(posted) + '</span>' : '') +
+              '<div class="job-snippet">' + escHtml(snippet) +
+              (snippet ? ' <a href="' + escAttr(job.url) + '" target="_blank" ' +
+              'onclick="event.stopPropagation();" style="font-size:12px;">Read more</a>' : '') +
+              '</div>' +
+              '</td>' +
+              '</tr>';
+
+      // Inline expanded detail row
+      var fullHtml = '';
+      if (job.brief_info) {
+        fullHtml = job.brief_info
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+          .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ');
+      } else if (job.description) {
+        fullHtml = '<p>' + escHtml(stripHtml(job.description)) + '</p>';
+      }
+
+      html += '<tr class="job-detail-row' + (isExpanded ? ' expanded' : '') + '">' +
+              '<td>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">' +
+              '<h5 style="margin:0; color:#004371;">' + escHtml(job.title) + '</h5>' +
+              '<a href="' + escAttr(job.url) + '" target="_blank" class="btn btn-sm btn-primary">Apply Now</a>' +
+              '</div>' +
+              (location ? '<p style="font-size:12px; color:#555; margin-bottom:8px;"><i class="fas fa-map-marker-alt"></i> ' + escHtml(location) + '</p>' : '') +
+              '<div class="job-detail-content">' + fullHtml + '</div>' +
+              '</td>' +
+              '</tr>';
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  window.toggleJob = function (globalIdx) {
+    expandedIndex = (expandedIndex === globalIdx) ? null : globalIdx;
+    renderJobs();
+    // don't re-render pagination — page hasn't changed
+  };
+
+  // ── Pagination ─────────────────────────────────────────────────────────────
+
+  function renderPagination() {
+    var totalPages = Math.ceil(filteredJobs.length / JOBS_PER_PAGE);
+    var ul = document.getElementById('pagination');
+    if (totalPages <= 1) { ul.innerHTML = ''; return; }
+
+    var html = '';
+    var prev = currentPage - 1;
+    var next = currentPage + 1;
+
+    html += '<li class="page-item' + (currentPage === 1 ? ' disabled' : '') + '">' +
+            '<a class="page-link" href="#" onclick="goPage(' + prev + '); return false;">&laquo; Prev</a></li>';
+
+    var startP = Math.max(1, currentPage - 3);
+    var endP = Math.min(totalPages, currentPage + 3);
+
+    if (startP > 1) {
+      html += '<li class="page-item"><a class="page-link" href="#" onclick="goPage(1); return false;">1</a></li>';
+      if (startP > 2) html += '<li class="page-item disabled"><a class="page-link" href="#">...</a></li>';
+    }
+    for (var i = startP; i <= endP; i++) {
+      html += '<li class="page-item' + (i === currentPage ? ' active' : '') + '">' +
+              '<a class="page-link" href="#" onclick="goPage(' + i + '); return false;">' + i + '</a></li>';
+    }
+    if (endP < totalPages) {
+      if (endP < totalPages - 1) html += '<li class="page-item disabled"><a class="page-link" href="#">...</a></li>';
+      html += '<li class="page-item"><a class="page-link" href="#" onclick="goPage(' + totalPages + '); return false;">' + totalPages + '</a></li>';
+    }
+
+    html += '<li class="page-item' + (currentPage === totalPages ? ' disabled' : '') + '">' +
+            '<a class="page-link" href="#" onclick="goPage(' + next + '); return false;">Next &raquo;</a></li>';
+
+    ul.innerHTML = html;
+  }
+
+  window.goPage = function (page) {
+    var totalPages = Math.ceil(filteredJobs.length / JOBS_PER_PAGE);
+    if (page < 1 || page > totalPages) return;
+    currentPage = page;
+    expandedIndex = null;
+    renderJobs();
+    renderPagination();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // ── Stats sidebar ──────────────────────────────────────────────────────────
+
+  function updateStats() {
+    document.getElementById('totalJobsStat').textContent = allJobs.length;
+    document.getElementById('companiesStat').textContent = Object.keys(countBy(allJobs, 'company')).length;
+    document.getElementById('statesStat').textContent = Object.keys(countBy(allJobs, 'state')).length;
+  }
+
+  // ── Search button ──────────────────────────────────────────────────────────
+
+  document.getElementById('searchBtn').addEventListener('click', function () {
+    activeFilters.keyword = document.getElementById('keywordInput').value.trim();
+    activeFilters.location = document.getElementById('locationInput').value.trim();
+    currentPage = 1;
+    expandedIndex = null;
+    applyFilters();
+  });
+
+  ['keywordInput', 'locationInput'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+  });
+
+  // ── Bootstrap: load data ───────────────────────────────────────────────────
+
+  fetch('demo_jobs.json')
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + r.statusText);
+      return r.json();
+    })
+    .then(function (data) {
+      allJobs = Array.isArray(data) ? data : [];
+      filteredJobs = allJobs.slice();
+      rebuildFilterPanels();
+      updateStats();
+      renderJobs();
+      renderPagination();
+    })
+    .catch(function (err) {
+      document.getElementById('jobsTbody').innerHTML =
+        '<tr><td style="text-align:center; padding:40px; color:#c00;">' +
+        '<strong>Failed to load demo_jobs.json</strong><br>' +
+        '<small>' + escHtml(err.message) + '</small><br><br>' +
+        '<small style="color:#888;">Open this file through a local HTTP server (e.g. <code>npx serve .</code>) ' +
+        'rather than directly from the filesystem to allow fetch() to work.</small>' +
+        '</td></tr>';
+      document.getElementById('resultsCount').textContent = '';
+    });
+
+}());
+</script>
+</body>
+</html>

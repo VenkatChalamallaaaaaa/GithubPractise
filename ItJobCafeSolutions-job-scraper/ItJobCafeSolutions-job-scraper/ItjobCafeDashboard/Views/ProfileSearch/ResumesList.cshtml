@@ -1,0 +1,146 @@
+﻿@model ItjobCafeDashboard.Models.ProfilesSearchModel
+
+@{
+    ViewBag.Title = "ResumesList";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<html ng-app="JobApp">
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    @*<script src="~/Scripts/angular.js"></script>*@
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.4.9/angular.min.js"></script>
+
+    <script src="~/Scripts/dirPagination.js"></script>
+
+
+    <script src="~/NgScripts/Jobs/AppModule.js"></script>
+    @*<script src="~/NgScripts/Jobs/Controller.js"></script>*@
+    <script src="~/NgScripts/Jobs/AutoFill.js"></script>
+    <script src="~/Scripts/dirPagination.js"></script>
+
+</head>
+
+<body ng-controller="ResCtl">
+    <br /><br />
+    <div class="row">
+        <div class="search-box">
+            <div class="col-lg-2">
+                <div class="RightKey"> <b>Keywords</b> </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="text-left align-content-lg-end">
+                    <input class="form-control input-lg " placeholder="Enter Skills" name="Title" ng-model="title" id="SearchId" type="text">
+                </div>
+            </div>
+            <div class="col-lg-2">
+                <div class="RightKey"><b>Location</b> </div>
+            </div>
+            <div class="col-lg-3">
+                @*<select name="states" ng-model="Selectstate" class="form-control input-lg">*@
+                <select name="users" ng-model="userSelect" class="form-control input-lg">
+                    <option value=""> Select State </option>
+
+                    @*<option ng-repeat="option in States" value="{{option.abbreviation}}">{{option.name}}</option>*@
+                    <option ng-repeat="option in arrlist" value="{{option.abbreviation}}">{{option.name}}  </option>
+                </select>
+
+
+            </div>
+            <div class="col-lg-2">
+
+                <button class="btn btn-default input-lg btn-primary" style=" margin :5px" type="button" id="searchbutton" ng-click="GetResumes(title,userSelect)"> Search <i class="glyphicon glyphicon-search"></i></button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <hr />
+
+    <div class="row">
+        <table class="table table-bordered">
+            <tr class="alert-primary">
+                <td width="10%">
+                    <b>Name</b> 
+                </td>
+                <td width="10%">
+                    <b>EmailId</b>
+                </td>
+                <td width="10%">
+                    <b>Job Title</b>
+                </td>
+                <td width="400px">
+                    <b>Skills</b>
+                </td>
+
+                <td width="10%">
+                    <b>Location</b>
+                </td>
+                <td width="10%">
+                    <b>Date</b>
+                </td>
+
+                <td width="8%"><b>Download Resume</b></td>
+            </tr>
+            <tr dir-paginate="value in data |itemsPerPage: 7">
+
+                <td width="10%">
+                    {{ value.FullName }}
+
+                </td>
+                <td width="10%">
+                    {{ value.EmailId }}
+
+                </td>
+                <td width="10%">
+                    {{ value.Jobtitle }}
+                </td>
+                <td width="400px">
+
+                    {{ value.Skills }}
+
+
+                </td>
+                <td width="10%">
+                    {{ value.Location }}
+                </td>
+                <td width="10%">
+                    {{ value.CreatedDate }}
+                </td>
+                <td width="10%">
+                    <a href="../ProfileSearch/DownloadResume?ResumeIdentity= {{ value.ResumeIdentity }}"> <span class="glyphicon glyphicon-download">Download</span> </a>
+                </td>
+
+
+            </tr>
+
+
+
+
+
+
+        </table>
+        <dir-pagination-controls max-size="5"
+                                 direction-links="true"
+                                 boundary-links="true">
+        </dir-pagination-controls>
+    </div>
+
+
+
+
+
+    <style>
+        .widcol {
+            width: 100%;
+        }
+    </style>
+
+
+</body>
+
+</html>
+
+

@@ -1,0 +1,178 @@
+﻿@model Jobs4AllApp.Models.DashboardModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Job Seeker - Dashboard";
+}
+<div class="container">
+    <b class="alert-success">@TempData["message"]</b>
+    <div class="panel-heading">
+        <div class="table table-bordered alert-primary">
+            <div style="text-align:center"> <h4 class="text-center"><b> Dashboard  </b></h4></div>
+        </div>
+
+    </div>
+    @*@{ Html.RenderPartial("_Message", ""); }*@
+
+   
+    <div class="container">
+        <div class="bg-white">
+            <table class="table table-bordered tblwidth">
+
+                <tr>
+                    <td class="trc">Title </td>
+                    <td class="trc1"><b> @Model.Profile.JobTitle</b></td>
+
+                    <td class="trc">Mobile No# </td>
+                    <td class="trc1"><b> @Model.Profile.MobileNo</b></td>
+
+                </tr>
+
+                <tr>
+                    <td class="trc">Current City </td>
+                    <td class="trc1"><b> @Model.Profile.City</b></td>
+
+                    <td class="trc">State</td>
+                    @*<td class="trc1"><b> @Model.Profile.State,@Model.Profile.SelectedStateID.Replace(",", "")  </b></td>*@
+
+                    <td class="trc1"><b>@Model.Profile.SelectedStateID</b></td>
+
+
+                </tr>
+
+                <tr>
+                    <td class="trc">Experience </td>
+                    <td class="trc1"><b> @Model.Profile.Experience</b></td>
+
+                    <td class="trc">Work Authorization</td>
+                    <td class="trc1"><b> @Model.Profile.WorkAuthorization</b></td>
+
+                </tr>
+
+                <tr>
+
+                    <td class="trc3" colspan="4"><b> <a href="..\jobseeker\EditJsDetails?userid=@Model.Profile.Userid">  <span class="glyphicon glyphicon-edit"></span>Edit Profile </a></b></td>
+
+                </tr>
+
+            </table>
+
+
+        </div>
+    </div>
+
+    <div class="panel-heading">
+        <div class="table table-bordered alert-primary">
+            <div style="text-align:center"> <h4 class="text-center"><b> Resume Management  </b></h4></div>
+        </div>
+
+        <div class="container">
+            <div class="bg-white">
+                <table class="table table-bordered tblwidth">
+                    <tr>
+                        <th class="trc3" colspan="6"><b> <a href="..\jobseeker\AddResume?userid=@Model.Profile.Userid">  <span class="glyphicon glyphicon-plus-sign"></span>Add Resume </a></b></th>
+                        </tr>
+                    <tr>
+
+                        <th>
+                            Desire Position
+                        </th>
+
+                        <th>
+                            Resume Name
+                        </th>
+                        <th>
+                            Last Updated Date
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+                        <th>View Options</th>
+                    </tr>
+
+                    @foreach (var item in Model.ResumeDetails)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.JobTitle
+                            </td>
+                            <td>
+                                @item.ResumeName
+
+                            </td>
+
+
+                            <td>
+                                @item.LastUpdated
+                            </td>
+
+
+                            <td>
+                                @if (item.Status == 1)
+                                {
+                                    <b>Active</b>
+                                }
+                                else
+                                {
+                                    <b>InActive</b>
+                                }
+
+                            </td>
+
+
+                            <td>
+                                <a href="../JobSeeker/UpdateResumeDetails?RefId=@item.RefId">
+                                    <span class="glyphicon glyphicon-edit">Edit </span>
+                                </a>
+
+                                <a href="../JobSeeker/DeleteResumeDetails?RefId=@item.RefId">
+                                    <span class="glyphicon glyphicon-remove-sign">Delete </span>
+                                </a>
+                                <a href="../JobSeeker/DownloadResume?JobRefId=@item.RefId"> <span class="glyphicon glyphicon-download">Download</span> </a>
+
+                            </td>
+
+
+                        </tr>
+                    }
+
+
+
+
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+  
+
+<style>
+    .trc {
+        width: 10%;
+        font: bold;
+        color: #000000;
+    }
+
+    .trc1 {
+        width: 20%;
+        font: bolder;
+        color: #ff0000
+    }
+
+    .trc3 {
+        width: 100%;
+        font: bolder;
+        color: #ff0000;
+        text-align: right;
+    }
+
+    .tblwidth {
+
+        width:95%;
+    }
+
+</style>

@@ -1,0 +1,433 @@
+/* Change Brand Font */
+
+.adslot_1 { width: 320px; height: 100px; }
+@media(min-width: 500px) { .adslot_1 { width: 468px; height: 60px; } }
+@media(min-width: 800px) { .adslot_1 { width: 728px; height: 90px; } }
+
+
+ .blogtxt{text-align:justify}
+
+.navbar-brand{
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 2em;
+  font-weight: bold;
+}
+.div-to-align {
+    width: 100%;
+    padding: 40px 20px;
+}
+.keyword {
+    width: 400px;
+}
+.modal-header {
+    background: #044676;
+    color: white;
+}
+
+.modal-title {
+  
+    color: white;
+}
+
+.txtAlert {
+    font: 12px;
+}
+.location
+{
+		width:200px;
+}
+ .logo
+{
+	height: 100%;
+	padding: 5px 0px;
+}
+
+.search-btn
+{
+	height:50px;
+	width:150px;
+	color:#ffffff;
+	background-color:#007bff;
+	border:none;
+	border-radius:10px;
+    padding: 10px;
+    margin:10px; 
+}
+	
+.search-btn:hover
+{
+	background-color:#0069d9;
+	cursor:pointer;
+}
+
+.search-field {
+    height: 50px;
+    padding: 10px;
+  
+    border:2px solid;
+    border-radius: 5px;
+    outline: none;
+    color: #044676;
+    border-color:#076881;
+    
+}	
+/* Change Navigation Color */
+.navbar #myMenu .custom-nav .nav-item a {
+    color: #044676;
+    font-size:16px;
+    
+}
+
+
+.navbar #myMenu .custom-nav .nav-item a:hover {
+    color: #008ed0;
+}
+
+/* Make Header Image Responsive */
+.back-image {
+	background-size: cover;
+	background-position: center center;
+	background-repeat: no-repeat;
+	min-height: 40vh;
+	border-radius: 0px;
+	margin-top: 0px;
+	
+}
+
+/* Header Image Sub-Title */
+.st {
+  font-size: 24px;
+}
+
+/* Change Footer Social Icon Color */
+a {
+  color:  #007bff;
+}
+a:hover {
+  color: #E994A2;
+}
+div.a {
+  text-align: center;
+}
+/*
+================================================
+Categories Section
+================================================
+*/
+.section-padding {
+  padding: 10px 0
+}
+.section-top {
+  margin-bottom: 10px;
+  margin-top: 10px;
+  color:#076881;
+}
+.single-category {
+  padding: 10px 8px;
+  background: #f9f9f9;
+  border: 1px solid #eee;
+  -webkit-transition: .3s;
+  -moz-transition: .3s;
+  -o-transition: .3s;
+  transition: .3s
+}
+
+.single-category:hover {
+  background: #fff;
+  border: 1px solid transparent;
+  -webkit-box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1)
+}
+
+.single-category img {
+  margin-bottom: 10px
+}
+
+h1 {
+  color: #222;
+  font-family: "Nunito", sans-serif;
+  font-size: 50px;
+  font-weight: 700
+}
+ 
+h2 {
+  color: #222;
+  font-family: "Nunito", sans-serif;
+  font-size: 36px;
+  font-weight: 600
+}
+
+h3 {
+  color: #222;
+  text-transform: capitalize;
+  font-family: "Nunito", sans-serif;
+  font-size: 20px;
+  font-weight: 600
+}
+
+h4 {
+  color: #222;
+  font-family: "Nunito", sans-serif;
+  text-transform: capitalize;
+  font-size: 18px;
+  font-weight: 600
+}
+
+h5 {
+  color: #777;
+  font-family: "Open Sans", sans-serif;
+  text-transform: capitalize;
+  font-size: 16px;
+  font-weight: 400
+}
+
+h6 {
+  color: #777;
+  font-family: "Open Sans", sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 600
+}
+
+
+
+
+
+.RightKey {
+    text-align: right;
+    color: #044676;
+    font-size: 20px;
+    font-weight: 500;
+    padding-top: 5px;
+}
+
+.spinner {
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0 auto;
+    text-align: center;
+    vertical-align: middle;
+    background: white;
+    opacity: 0.6;
+}
+
+.SearchHead {
+    padding-top: 15px;
+    border-radius: 0px;
+    outline: none;
+    color: #044676;
+    font-size: 20px;
+    font-weight: 600;
+    border-color: ActiveBorder;
+}
+
+.accordion {
+    background-color: #e0e6eb;
+    color: #004371;
+    cursor: pointer;
+    padding: 12px;
+    width: 100%;
+    text-align: left;
+    border: 1px;
+    outline: none;
+    transition: 0.4s;
+    border-bottom: 1px outset blue;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.accordiono {
+    background-color: #e0e6eb;
+    color: #004371;
+    cursor: pointer;
+    padding: 12px;
+    width: 100%;
+    text-align: left;
+    border: 1px;
+    outline: none;
+    transition: 0.4s;
+    border-bottom: 1px outset white;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+    /* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+    .active, .accordion:hover {
+        background-color: #ccc;
+    }
+
+/* Style the accordion panel. Note: hidden by default */
+.panel {
+    padding: 8px;
+    background-color: white;
+    display: none;
+    overflow: hidden;
+}
+
+.loader11 {
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    border-bottom: 16px solid black;
+    width: 80px;
+    height: 80px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+    position: absolute;
+    top: 45%;
+    left: 45%;
+}
+
+.accordion:after {
+    content: '\002B';
+    color: #777;
+    font-weight: bold;
+    float: right;
+    margin-left: 5px;
+}
+
+.accordion.active:after {
+    content: "\2212";
+}
+
+.search_categories {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 2px 2px 2px 2px;
+    background: #fff;
+    border: 0px solid #ccc;
+    border-radius: 0px;
+    position: relative;
+    width: 100%;
+    color: #369
+}
+
+table th {
+    width: auto !important;
+}
+
+.formRight select {
+    background: red repeat scroll 0 0 #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0 0 10px #E8E8E8 inset;
+    height: 30px;
+    margin: 1px 1px 1px 1px;
+}
+
+.formRight1 {
+    background: red repeat scroll 0 0 #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 5px 5px 5px 5px;
+    box-shadow: 0 0 10px #E8E8E8 inset;
+    margin: 0px 0px 0px 0px;
+}
+
+.container1 {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid black;
+}
+
+.flex-direction {
+    flex-direction: row;
+}
+
+.div1 {
+    color: white;
+    text-decoration-color: white;
+    font-weight: bold;
+    font-size: 15px;
+    background-color: green;
+    width: 120px;
+    height: 80px;
+}
+
+.div2 {
+    background-color: #fff;
+    width: 314px;
+    height: 132px;
+}
+
+.table1 {
+    margin: 10px;
+    width: 95%;
+    border-collapse: separate;
+    border: 1px solid white;
+    border-radius: 10px;
+    height: 100%;
+    display: inline-block;
+}
+
+.td1 {
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    width: 20%;
+    background-color: cornflowerblue;
+}
+
+.Title {
+    color: red;
+    font-family: arial;
+}
+
+.Company {
+    color: #ff6a00;
+    font-family: arial;
+    font-size: 16px;
+}
+
+.postedOn {
+    color: green;
+    display: inline;
+    /*font-family: arial;
+                font-size: 14px;
+                font-style: italic;
+                font-weight: 200;
+                vertical-align:text-bottom;*/
+}
+
+
+.fleft {
+    float: left;
+    width: 20%;
+    background: blue;
+    min-width: 200px;
+    width: 200px;
+}
+
+.fright {
+    float: left;
+}
+
+.span1 {
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+    line-height: 132px;
+    text-align: center;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    background-color: #eeeeee;
+    border-bottom: medium;
+    border-radius: 10px;
+    margin-top: -15px;
+    margin-bottom: 5px;
+}
+
+.RightKey {
+    text-align: right;
+    color: #044676;
+    font-size: 20px;
+    font-weight: 500;
+    padding-top: 5px;
+}

@@ -1,0 +1,285 @@
+﻿
+<head>
+    @section metatags
+{
+        <title>Professional and Non Professional Online Blogs - Jobs4all</title>
+        <meta charset="utf-8" />
+        <meta name="keywords" content="NON-IT,IT blog articles , job seeker sites in usa , The Top 10 Best Job Hunting,  Job Boards In usa, top 10 job portals in usa, Advice for Technology Professionals.">
+        <meta name="description" content="Jobs4All Blogs offers Career Advice Articles for Job seekers, freshers and professionals">
+        <meta name="referrer" content="origin-when-cross-origin">
+        <meta name="robots" content="index,follow" />
+        <meta property="og:title" content="Professional and Non Professional Online Blogs - Jobs4all" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://jobs4all.us/Blog/ArticleDetails/" />
+        <meta property="og:description" content="Jobs4All Blogs offers Career Advice Articles for Job seekers, freshers and professionals" />
+        <meta property="og:site_name" content="JOBS4ALL.US" />
+        <meta property="og:image" content="https://jobs4all.us/Images/BlogImages/" +@Model.ImagePath" />
+        <meta property="fb:app_id" content="1626127424214418">
+    }
+
+
+    <script src="~/Scripts/dirPagination.js"></script>
+    <script src="~/NgScripts/Blogs/articleslist.js"></script>
+</head>
+@Html.Partial("_AdsVertical")
+<br />
+<body ng-app="myApp" ng-controller="BlogCtrl">
+
+    <div class="container">
+        <div>
+            <ol class="breadcrumb ml-5">
+                <li><a href="https://www.jobs4all.us">Home</a></li>
+                <li>Blog</li>
+
+            </ol>
+        </div>
+
+
+        <div class="col-lg-12">
+
+
+            <div> <h1>Jobs4all Blog</h1></div>
+            <div>
+                <h4><span class="text-center"> Jobs4all Blog offers Career Advice Articles for Job seekers and professionals with an eye toward helping them advance their careers..</span></h4>
+                <hr />
+            </div>
+        </div>
+
+
+
+        <div class="row">
+
+            <div class="container">
+
+                <div class="col-lg-8" ng-init="init()">
+
+                    <ul class="center-text">
+
+                        <li class="row" dir-paginate="art in blogArt |itemsPerPage: 7">
+                            <div class="row">
+
+
+                                <div class="col-lg-4">
+                                    <div class="image img-thumbnail">
+                                        <img src="~/Images/BlogImages/{{art.ImagePath}} " />
+                                    </div>
+                                </div>
+                                <div class="col-lg-9">
+
+                                    <h3><b><a href="~/Blog/ArticleDetails/?title={{art.ModifiedTitle}}&Bid={{art.Sno}}">{{art.Title}}</a></b></h3>
+                                    @*<h3><b><a href="~/Blog/ArticleDetails/?title={{art.ModifiedTitle}}{{art.Sno}}">{{art.Title}}</a></b></h3>*@
+                                    {{art.trimdesc | htmlToPlaintext}}.....<a href="~/Blog/ArticleDetails/?title={{art.ModifiedTitle}}&Bid={{art.Sno}}">Read More</a>
+
+
+                                </div>
+
+                            </div>
+                            <hr />
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+
+
+
+                <div class="col-lg-3 align-right">
+                    <table>
+                        <tr>
+                            <td class="list-group">
+                                <a href="#" class="list-group-item active">
+                                    <h4 class="list-group-item-heading">Subscribe To Newsletter</h4>
+                                    <p class="list-group-item-text">
+                                        <input type="text" name="Emailid" ng-model="Emailid" placeholder="Email ID" class="input" />
+                                        <input type="button" value="Submit" ng-click="savesubemail(Emailid)" class="btn btn-primary btn-sm" />
+
+                                    </p>
+                                    @*</div>*@
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <h4><b>Most Viewed Articles<b /></h4>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="list-group" dir-paginate="art in blogArt |itemsPerPage: 5">
+                                <p class="list-group-item-text">
+                                    <h5><a href="~/Blog/ArticleDetails/?title={{art.ModifiedTitle}}&Bid={{art.Sno}}">{{art.Title}}</a></h5>
+                                </p>
+                            </td>
+                        </tr>
+
+
+
+
+
+
+                        <tr>
+                            <td>
+                                <! –– Media.Net Body ––>
+
+
+
+                                <div id="236621897">
+                                    <script type="text/javascript">
+        try {
+            window._mNHandle.queue.push(function (){
+                window._mNDetails.loadTag("236621897", "160x600", "236621897");
+
+            });
+        }
+        catch (error) {}
+                                    </script>
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <dir-pagination-controls max-size="4" direction-links="true" boundary-links="true" class="d-flex justify-content-center"></dir-pagination-controls>
+        </div>
+
+    </div>
+
+</body>
+
+<style>
+    .backdrop {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1040;
+        overflow: hidden;
+        outline: 0;
+        background: grey;
+        opacity: 0.5;
+    }
+
+    .modal-window {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1050;
+        overflow: hidden;
+        outline: 0;
+    }
+
+    .modal {
+        position: relative;
+        width: 600px;
+        height: 300px;
+        margin: 30px auto;
+        background: white;
+    }
+
+    .box {
+        font-size: 25px;
+        width: 600px;
+        margin: 30px auto;
+        color: #ff0000;
+    }
+
+    .row {
+        width: 800px;
+        display: table;
+        table-layout: auto;
+    }
+
+
+    /*.row:nth-child(even) {
+            direction: rtl;
+        }
+
+        .row:nth-child(odd) .image {
+            text-align: left;
+        }*/
+
+    .image,
+    .text {
+        display: table-cell;
+        direction: ltr;
+        border: none;
+        width: 800px;
+        text-align: left;
+    }
+
+    .header1 {
+        font-size: 18px;
+        font-weight: 500;
+        color: #0094ff;
+    }
+
+    img {
+        vertical-align: top;
+        max-width: 80%;
+    }
+
+    .row:nth-child(odd) .text {
+        text-align: left;
+    }
+
+    .input {
+        color: black;
+    }
+
+    .subscription {
+        width: 100%;
+        background-color: #0094ff;
+        color: white;
+        height: 80px;
+    }
+
+    .resizedTextbox {
+        width: 200px;
+        height: 30px;
+        padding: 1px;
+    }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

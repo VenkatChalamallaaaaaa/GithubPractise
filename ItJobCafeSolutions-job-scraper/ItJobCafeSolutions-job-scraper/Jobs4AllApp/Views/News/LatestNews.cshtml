@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Jobs4AllApp.Models.NewsModel>
+@{
+    ViewBag.Title = "GetCurrentNews";
+}
+@section metatags
+{
+    <title>Jobs4all-Online News</title>
+    <meta name="description" content="Jobs4all Provides latest jobs and technology related news" />
+    <meta name="keywords" content="Jobs4all News Channel , Jobs4all Carreer News, Jobs News Search ">
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Jobs4all-Online News" />
+    <meta property="og:description" content="Register and post your resume online free to get the latest government and private job notifications within India. Apply for jobs according to eligible criteria." />
+}
+
+
+
+<div class="container">
+    <div class="justify-content-sm-center">
+        <img src="~/Images/j4a-us-job-news3.jpg">
+    </div><br />
+
+    @foreach (var item in Model)
+    {
+        string desplink = @Html.DisplayFor(modelItem => item.Description).ToString();
+
+
+          <div class='row'>
+              <div class='card col-lg-10'>
+                  <div class='card-body'>
+                      <h4 class='card-title'>@Html.DisplayFor(modelItem => item.title)</h4><p class='card-text'>@Html.Raw(item.Description)</p><a href="@Url.Content(item.link)" class='btn btn-primary'>View Details</a>
+
+                  </div>
+
+              </div>
+              <hr />
+          </div>
+      
+    }
+
+</div>
+
+
+
+
+
+

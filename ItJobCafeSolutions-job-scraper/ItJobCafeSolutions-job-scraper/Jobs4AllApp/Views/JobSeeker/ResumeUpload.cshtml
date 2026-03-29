@@ -1,0 +1,158 @@
+﻿@model Jobs4AllApp.Models.JobSeekerModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Resume Upload";
+}
+
+@section metatags
+{
+    <title>Upload resume, Upload resume for job seekers, Job registration</title>
+    <meta name="description" content="Register and post your resume online free to get the latest job alerts and employer job search" />
+    <meta name="keywords" content="Post your Resume, Upload Resume, Job seeker Registration ">
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Upload resume, Upload resume for job, Job registration" />
+    <meta property="og:description" content="Register and post your resume online free to get the latest job alerts and employer job search" />
+}
+
+
+@using (Html.BeginForm("ResumeUpload", "JobSeeker", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+    
+
+    <div class="container">
+        <div>
+            <ol class="breadcrumb">
+                <li><a href="https://www.jobs4all.us">Home</a></li>
+                <li>Resume Upload</li>
+
+            </ol>
+        </div>
+        @{ Html.RenderPartial("_Message", ""); }
+
+        <div class="panel-heading alert-info">
+            <div style="text-align:center">
+
+                <h3><b>Resume Upload</b></h3>
+            </div>
+        </div>
+
+        <div class="row text-center">
+          
+            <div class="col">
+              
+                <div class="panel-body">
+                
+                    @*@Html.ValidationSummary("", new { @class = "text-danger" })*@
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.First_Name, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.First_Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.First_Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Last_Name, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.Last_Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Last_Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.JobTitle, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.JobTitle, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Email, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Phone, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.City, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.City, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SelectedStateID, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.DropDownList("SelectedStateID", Model.StateListItems, new { @class = "ControlWidth form-control", @id = "StateId", data_placeholder = "Select a State..." })
+
+                            @Html.ValidationMessageFor(model => model.SelectedStateID, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Zip, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(m => m.Zip, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Zip, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.Label("Upload Resume", "Attach Resume", htmlAttributes: new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+
+                            @Html.TextBoxFor(model => model.files, "", new { @type = "file", @accept = ".doc, .docx, .txt, .pdf", @id = "Fileupload" })
+                            @Html.ValidationMessageFor(model => model.files, "", new { @class = "text-danger" })
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="col visible-lg p-3">
+                @*<a href="/Jobsearch/jobs"><img src="~/Images/upload-resume-page-j4a.jpg" class="rounded border border-info"></a>*@
+           
+                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+                <!-- J4A-728 -->
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-4155804850319815"
+                     data-ad-slot="4524409343"
+                     data-ad-format="auto"></ins>
+                <script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+             </div>
+
+        </div>
+        <div class="panel-footer">
+
+            <h2 class="panel-title   text-center"><input type="submit" value="Upload Resume" class="btn btn-primary btn-sm" /></h2>
+
+        </div>
+        <br />
+    </div>
+
+}
+}
+
+<style>
+    .imgsize {
+        width: 60%; height:50%;
+    }
+</style>

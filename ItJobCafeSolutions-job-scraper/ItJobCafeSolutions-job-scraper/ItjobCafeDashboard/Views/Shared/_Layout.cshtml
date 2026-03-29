@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITJOBCAFE - DASHBOARD</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+
+
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top nav-pills ">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("Dashboard", "ClicksDtails", "Home", null, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Daily Report", "Index", "DailyReport")</li>
+
+                    <li>@Html.ActionLink("Traffic Sources", "DirectClicks", "Home")</li>
+                    <li>@Html.ActionLink("CPC Report", "CPCReport", "Home")</li>
+                    <li>@Html.ActionLink("Current Jobs", "Index", "Home")</li>
+                    <li>@Html.ActionLink("Appcast Jobs", "Index", "Appcast")</li>
+                    <li>@Html.ActionLink("Job Details", "Jobs", "Home")</li>
+                    <li>@Html.ActionLink("QJumper-API", "Index", "Qjumper")</li>
+                    <li>
+                        @Html.ActionLink("Admin", "Admin", "Home")
+                        @*<li>@Html.ActionLink("Resume Search", "ResumesList", "ProfileSearch")</li>*@
+                        @*<li>@Html.ActionLink("Grid Sample", "AppJobs", "Home")</li>*@
+
+                        @*<li>@Html.ActionLink("Email Tracking ", "#", "#")</li>*@
+                </ul>
+                @*@Html.Partial("_LoginPartial")*@
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+       
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Itjobcafe Dashboard</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+
+
+</html>
+
+<style>
+
+    .navbar-inverse { background-color:#e7f5ea !important;  }
+    a.mynav {background-color:#ff6a00 !important;}
+    .navbar-inverse .navbar-brand,.navbar-inverse .navbar-nav > li > a
+    {color: #d06b23;
+     font-size:16px;
+     font-weight:500;
+     
+    }
+
+</style>

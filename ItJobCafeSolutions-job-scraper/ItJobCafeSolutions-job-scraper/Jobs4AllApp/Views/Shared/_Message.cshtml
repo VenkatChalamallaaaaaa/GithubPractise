@@ -1,0 +1,45 @@
+﻿@using Jobs4AllApp.Models;
+@using System.Collections;
+
+@{
+    List<Alert> alertlist = new List<Alert>();
+    if (TempData.ContainsKey(Alert.TempDataKey))
+    {
+        alertlist = (List<Alert>)TempData[Alert.TempDataKey];
+    };
+}
+
+@foreach (var alert in alertlist)
+{
+   
+        if (alert.AlertStyle == AlertStyles.Warning)
+        {
+            <div id="warning-alert" class="alert alert-warning" role="alert">
+                @Html.Raw(alert.Message)
+
+            </div>
+        }
+        else
+        {
+            <div id="success-alert" class="alert alert-success" role="alert">
+                @Html.Raw(alert.Message)
+            </div>
+        }
+    
+}
+
+<script>
+    $(document).ready(function () {
+
+        $("#success-alert").fadeTo(6000, 500).slideUp(2000, function () {
+            $("#success-alert").slideUp(2000);
+        });
+
+        $("#warning-alert").fadeTo(6000, 500).slideUp(2000, function () {
+            $("#success-alert").slideUp(2000);
+        });
+    });
+
+
+</script>
+

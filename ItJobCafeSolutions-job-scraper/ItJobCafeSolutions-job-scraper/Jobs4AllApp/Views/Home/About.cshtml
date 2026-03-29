@@ -1,0 +1,119 @@
+﻿
+
+<!DOCTYPE html>
+<html data-ng-app="crm.ma">
+
+  <head>
+    <link data-require="bootstrap-css@3.1.1" data-semver="3.1.1" rel="stylesheet" href="//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" />
+    <script data-require="angular.js@1.4.6" data-semver="1.4.6" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.6/angular.js"></script>
+    <script data-require="angular.js@1.4.6" data-semver="1.4.6" src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.4.6/angular-animate.min.js"></script>
+    <script data-require="ui-bootstrap" data-semver="0.13.3" src="https://cdnjs.cloudflare.com/ajax/libs/angular-ui-bootstrap/0.14.0/ui-bootstrap-tpls.min.js"></script>
+
+    <script data-ad-client="ca-pub-4155804850319815" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+    </head>
+
+
+
+  <body ng-app="crm.ma">
+      <div ng-controller="ModalDemoCtrl">
+          <script type="text/ng-template" id="myModalContent.html">
+              <div class="modal-header">
+                  <h3 class="modal-title">I'm a modal!</h3>
+              </div>
+              <div class="modal-body">
+                  <ul>
+                      <li ng-repeat="item in items">
+                          <a href="#" ng-click="$event.preventDefault(); selected.item = item">{{ item }}</a>
+                      </li>
+                  </ul>
+                  Selected: <b>{{ selected.item }}</b>
+              </div>
+              <div class="modal-footer">
+                  <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
+                  <button class="btn btn-warning" type="button" ng-click="cancel()">Cancel</button>
+              </div>
+          </script>
+          <button type="button" class="btn btn-default" ng-click="open()">Open me!</button>
+          <button type="button" class="btn btn-default" ng-click="open('lg')">Large modal</button>
+          <button type="button" class="btn btn-default" ng-click="open('sm')">Small modal</button>
+          <button type="button" class="btn btn-default" ng-click="toggleAnimation()">Toggle Animation ({{ animationsEnabled }})</button>
+          <div ng-show="selected">Selection from a modal: {{ selected }}</div>
+      </div>
+  </body>
+
+
+</html>
+
+<script>
+
+
+    angular.module('crm.ma', ['ngAnimate', 'ui.bootstrap']);
+    angular.module('crm.ma').controller('ModalDemoCtrl', function ($scope, $uibModal, $log) {
+
+        $scope.items = ['item1', 'item2', 'item3'];
+
+        $scope.animationsEnabled = true;
+        $scope.result = null;
+        $scope.open = function (size) {
+
+            var modalInstance = $uibModal.open({
+                animation: $scope.animationsEnabled,
+                templateUrl: 'myModalContent.html',
+                controller: 'ModalInstanceCtrl',
+                size: size,
+                resolve: {
+                    params: function () {
+                        return {
+                            email: "John",
+                            jobtitle: 32
+                        };
+                    }
+                }
+            });
+
+            modalInstance.result.then(function (result) {
+                $scope.result = result;
+            }, function () {
+                console.log("Dialog dismissed");
+            });
+
+            //modalInstance.result.then(function (selectedItem) {
+            //    $scope.selected = selectedItem;
+            //}, function () {
+            //    $log.info('Modal dismissed at: ' + new Date());
+            //});
+        };
+
+        $scope.toggleAnimation = function () {
+            $scope.animationsEnabled = !$scope.animationsEnabled;
+        };
+
+    });
+
+    // Please note that $modalInstance represents a modal window (instance) dependency.
+    // It is not the same as the $uibModal service used above.
+
+    angular.module('crm.ma').controller('ModalInstanceCtrl', function ($scope, $modalInstance, items) {
+
+        $scope.items = items;
+        $scope.selected = {
+            item: $scope.items[0]
+        };
+
+        $scope.ok = function () {
+            $modalInstance.close($scope.selected.item);
+        };
+
+        $scope.cancel = function () {
+            $modalInstance.dismiss('cancel');
+        };
+    });
+
+
+</script>
+
+<style>
+
+
+</style>

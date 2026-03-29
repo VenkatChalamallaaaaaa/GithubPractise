@@ -1,0 +1,601 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>ITJOBCAFE - Dash board  </title>
+    <script src="~/Scripts/angular.js"></script>
+
+</head>
+<body ng-app="Myapp" ng-controller="JobsLogCtl">
+
+    <div class="text-center"> <h2><span class="header">DASHBOARD- MARGINS </span> </h2></div>
+    <hr />
+
+    <div class="container">
+
+        <div class="col-md-2">
+            <input type="button" value="Previous Date" class="btn" ng-click="GetPreviousDay()" />
+        </div>
+        <div class="col-md-2">
+            <input type="button" value="Current Date" class="btn" ng-click="GetCurrentDay()">
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control headerField" ng-model="SelectedDate">
+
+        </div>
+        <div class="col-md-2">
+            <select id="UserSelector" class="form-control drp" ng-model="SelectedSource" ng-change="GetFilter()">
+                <option value="ALL">ALL</option>
+                <option ng-repeat="job in jobslog | orderBy:'JobBoard'" value="{{job.JobBoard }}">{{job.JobBoard }}</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="button" value="Search" class="btn" ng-click="GetSearchValues(SelectedDate)">
+        </div>
+        <div class="col-md-3">
+            <span class="TotalRevenue"> Total Clicks:    {{Totaluniqe  }} </span>
+        </div>
+        <div class="col-md-3">
+            <span class="TotalRevenue"> Projected($):    {{TotalRevenue| number:2 }} </span>
+        </div>
+    </div>
+    <div class="container">
+        <div id="pricing" class="container-fluid">
+            <table class="table table-bordered table-striped">
+
+                <tbody style="">
+                    <tr>
+                        <td>Unique Clicks</td>
+                        <td>{{Totaluniqe}}</td>
+                        <td>Expiry Clicks</td>
+                        <td>{{Totalexp}}</td>
+                        <td>Duplicate Clicks</td>
+                        <td>{{Totalduplicate}}</td>
+                        <td>Bot Clicks</td>
+                        <td>{{Totalbot}}</td>
+
+                    </tr>
+
+
+                </tbody>
+            </table>
+            <div>
+            </div>
+
+        </div>
+    </div>
+    <div class="container">
+
+        <div ng-init="init()">
+            <table class="table table-striped w-auto">
+
+                <tr ng-repeat="job in jobslog | unique:SelectedSource" class="table table-bordered">
+                    <td>
+                        <div class="header6">
+                            <b> <span class="header"> {{job.JobBoard }}</span>    </b>
+                        </div><br />
+
+                        <div class="container">
+
+                            <div class="row">
+
+                                <div class="col-lg-8">
+                                    <table class="tableflow1">
+                                        <tr>
+                                            <th>
+                                                <span class="source">   SRC </span>
+                                            </th>
+                                            <th>
+                                                UNQ
+                                            </th>
+                                            <th>
+                                                EXP
+                                            </th>
+                                            <th>
+                                                DUP
+                                            </th>
+                                            <th>
+                                                BOT
+                                            </th>
+                                            <th>
+                                                CPC
+                                            </th>
+                                            <th>
+                                                EXP
+                                            </th>
+                                            <th>
+                                                SPE
+                                            </th>
+                                        </tr>
+
+
+                                        <tr ng-repeat="source in job.SourceList" class="table-info">
+                                            <td><span class="source">{{source.Source}}</span> </td>
+                                            <td><span class="rev2"> {{source.Unique}} </span></td>
+                                            <td><span class="Exp2"> {{source.Expiry}} </span></td>
+                                            <td><span class="Exp1"> {{source.Duplicate}} </span></td>
+                                            <td><span class="rev2">{{source.Bot}}</span></td>
+                                            <td><span class="rev2">{{source.ClickCost | currency : "$" : 0}}</span></td>
+                                            <td><span class="Exp1">{{source.TotalSpent | currency : "$" : 0}}</span></td>
+                                            <td><span class="Actual">{{source.ActualSpent | currency : "$" : 0}}</span></td>
+                                        </tr>
+
+
+                                    </table>
+                                </div>
+                                <div class="col-lg-3">
+                                    <table class="tableflow2">
+                                        <tr>
+
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>UNQ </b>
+                                                </div>
+                                            </th>
+
+
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>RPC </b>
+                                                </div>
+                                            </th>
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>INC </b>
+                                                </div>
+                                            </th>
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>MAR</b>
+                                                </div>
+                                            </th>
+                                        </tr>
+
+
+                                        <tr ng-repeat="source in job.SourceList">
+
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="rev2"> {{source.Unique}} </span>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="margin"> {{source.Margin | currency : "$" : 0:2}} </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="margin"> {{source.Income | currency : "$" : 0:2}} </span>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="margin1">
+
+                                                        {{source.strMargin}}
+                                                    </span>
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-lg-8">
+
+                                    <table class="tableflow3">
+                                        <tr>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="source">*Totals</span>
+                                                </div>
+                                            </td>
+                                            <td> <div class="col-lg-1"><span class="rev2">{{ job.TotalUnique }} </span>   </div> </td>
+                                            <td> <div class="col-lg-1">  <span class="Exp1">{{ job.TotalExpiry }} </span>  </div> </td>
+
+                                            <td> <div class="col-lg-1">  <span class="Exp1">{{ job.TotalDuplicate }} </span>  </div> </td>
+                                            <td><div class="col-lg-1"> <span class="Exp1"> {{job.TotalBot }}</span> </div> </td>
+                                            <td><div class="col-lg-1"> <span class="Exp1"> **j*</span> </div></td>
+                                            <td><div class="col-lg-1">   <span class="Exp1"> {{ job.GrandSpent | currency : "$" : 2 }}</span> </div> </td>
+                                            <td><div class="col-lg-1"> <span class="Exp1"> 0000</span> </div></td>
+
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-lg-4">
+
+
+                                    <table class="tableflow3">
+                                        <tr>
+
+                                            <td> <div class="col-lg-1"> <span class="rev2"> {{ job.TotalUnique }}  </span> </div> </td>
+                                            <td><div class="col-lg-1"> <span class="rev2"> $00.00</span></div> </td>
+
+                                            <td><div class="col-lg-1">  <span class="rev2"> {{ job.TotalIncome | currency : "$" : 2 }} </span></div> </td>
+
+                                            <td>
+                                                <div class="col-lg-1">
+
+
+                                                    <span class="margin1">
+                                                        {{job.strTotalRevenue }}
+
+
+                                                    </span>
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-lg-8">
+
+
+                                </div>
+
+                                <div class="col-lg-2">
+                                    <h5> <span class="Actual1"> Actual Margin :</span> </h5>
+
+                                </div>
+                                <div class="col-lg-1">
+                                    <span class="Actual">
+
+                                        {{ job.ActualRevenue | currency : "$" : 2 }}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="col-lg-1">
+
+
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+        </div>
+    </div>
+
+
+
+
+</body>
+</html>
+
+
+<style>
+    .rtl {
+        direction: rtl;
+    }
+
+    .header {
+        font-size: 20px;
+        font-weight: 500;
+        color: #0e607a
+    }
+
+    .Exp1 {
+        color: #ff0000;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .Exp2 {
+        color: #ff0000;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .rev1 {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .rev2 {
+        color: #4800ff;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .margin {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+
+    .margin1 {
+        color: darkred;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .revtotal {
+        color: forestgreen;
+        font-size: 16px;
+        float: right;
+    }
+
+
+    .tableflow {
+        border-radius: 1px;
+        background: #f5e8e8;
+        padding: 20px;
+        width: 600px;
+        height: 100%;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    .tableflow2 {
+        border-radius: 1px;
+        background: #e6f1e8;
+        padding: 10px;
+        width: 90%;
+    }
+
+    .tableflow1 {
+        border-radius: 1px;
+        background: #f1edd6;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .tableflow3 {
+        border-radius: 1px;
+        background: #fbefae;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .inbound {
+        color: #4800ff;
+        font-size: 16px;
+    }
+
+    .header6 {
+        text-align: center;
+        background-color: #e1dee9;
+        font-size: 20px;
+        font-weight: 500;
+        color: #ff6a00
+    }
+
+    .btn {
+        width: 140px;
+        background-color: #0094ff;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .TotalRevenue {
+        font-size: 18px;
+        font-weight: 500;
+        color: #0094ff;
+        float: right;
+    }
+
+    .revene {
+        float: right;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .revene2 {
+        float: left;
+        color: #0094ff;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .source {
+        float: left;
+        color: darkred;
+        font-size: 15px;
+        font-weight: 500;
+        width: 80px;
+    }
+
+    .Actual {
+        float: left;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .Actual1 {
+        float: right;
+        color: #ff6a00;
+        font-size: 16px;
+        font-weight: 500
+    }
+</style>
+<script>
+
+    var app = angular.module("Myapp", []);
+    app.controller("JobsLogCtl", function ($scope, $http, $timeout) {
+
+
+        $scope.GetPreviousDay = function () {
+
+            var date = new Date();
+            var val = (date.getMonth() + 1) + "/" + (date.getDate() - 1) + "/" + date.getFullYear();
+            $scope.SelectedDate = val;
+            var jobsLog1 = $http.get("/Home/GetPreviousClicksDetails");
+            jobsLog1.then(function (jobs) {
+                var jobs = jobs.data;
+                $scope.jobslog = jobs.loggerDetails;
+                var total = 0.0;
+                var totunique = jobs.totalclicks;
+                var totbot = jobs.totalbot;
+                var totexp = jobs.totalexpiry;
+                var totdup = jobs.totalduplicate;
+                $scope.Totaluniqe = totunique;
+                $scope.Totalbot = totbot;
+                $scope.Totalexp = totexp;
+                $scope.Totalduplicate = totdup;
+
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+
+                });
+
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total + correction;
+
+
+
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+        $scope.GetCurrentDay = function () {
+            var date = new Date();
+            var val = (date.getMonth() + 1 + "/" + date.getDate() + "/" + date.getFullYear());
+            $scope.SelectedDate = val;
+
+            var jobsLog1 = $http.get("/Home/GetCurrentClicksDetails");
+            jobsLog1.then(function (jobs) {
+                var jobs = jobs.data;
+                $scope.jobslog = jobs.loggerDetails;
+                var total = 0.0;
+                var totunique = jobs.totalclicks;
+                var totbot = jobs.totalbot;
+                var totexp = jobs.totalexpiry;
+                var totdup = jobs.totalduplicate;
+                $scope.Totaluniqe = totunique;
+                $scope.Totalbot = totbot;
+                $scope.Totalexp = totexp;
+                $scope.Totalduplicate = totdup;
+
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+
+                });
+
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total + correction;
+                $scope.Totaluniqe = totunique;
+
+
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+        function GetSearchValues(day) {
+
+            var jobsLog1 = $http.get("/Home/GetCurrentSearchDetails?day=" + day);
+            jobsLog1.then(function (jobs) {
+
+                var jobs = jobs.data;
+                $scope.jobslog = jobs.loggerDetails;
+                var total = 0.0;
+                var totunique = jobs.totalclicks;
+                var totbot = jobs.totalbot;
+                var totexp = jobs.totalexpiry;
+                var totdup = jobs.totalduplicate;
+                $scope.Totaluniqe = totunique;
+                $scope.Totalbot = totbot;
+                $scope.Totalexp = totexp;
+                $scope.Totalduplicate = totdup;
+
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+
+                });
+
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total + correction;
+
+
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+        $scope.GetSearchValues = function (value) {
+            GetSearchValues(value);
+        }
+    });
+
+    app.filter('unique', function () {
+        return function (arr, targetField) {
+
+            var values = [],
+                i,
+                /*  l = arr.length,*/
+                results = [],
+                obj;
+
+            // Iterate over all objects in the array
+            // and collect all unique values
+            for (i = 0; i < arr.length; i++) {
+                obj = arr[i];
+
+                if (targetField == "ALL" || targetField === undefined) {
+                    results.push(obj);
+                }
+                else
+                    if (obj['JobBoard'] == targetField) {
+
+                        unique = true;
+                        if (unique) {
+                            results.push(obj);
+                        }
+                    }
+                //results.push(obj);
+            }
+            return results;
+        };
+    });
+
+</script>

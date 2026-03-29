@@ -1,0 +1,148 @@
+﻿@model Jobs4AllApp.Models.JobPostModel
+
+@{
+    ViewBag.Title = "jobDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+    <div class="container">
+        <div class="panel-primary">
+            <div class="panel-heading">
+                @Html.ActionLink("Back to List", "EmployerDashboard", "JobPost", new { page = "back" }, new { @class = "btn btn-danger btn-xs" })
+               
+            </div>
+        </div>
+
+
+        <div class="panel-default">
+         
+            <table class="table table-bordered">
+                <tbody>
+                    <tr class="alert-primary">
+
+                        <td colspan="6">
+                            <div class="text-center"><h4>Job Detail</h4>  </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="trc1">Title </td>
+                        <td> <b>@Model.Title </b> </td>
+
+                    </tr>
+                    <tr>
+                        <td class="trc1">Skills </td>
+                        <td> <b>@Model.Skills </b> </td>
+
+                    </tr>
+                    <tr>
+                        <td class="trc1">Job Type </td>
+                        <td>@Model.JobType</td>
+
+                    </tr>
+
+                    <tr>
+                        <td class="trc1">Work Authorization </td>
+                        <td>@Model.WorkAuthorization</td>
+
+                    </tr>
+
+                    <tr>
+                        <td class="trc1">Duration </td>
+                        <td>@Model.Duration &nbsp;- @Model.DurationType </td>
+
+                    </tr>
+
+
+                    <tr>
+                        <td class="trc1">Compensation </td>
+                        <td> $ @Model.Compensation &nbsp;- @Model.PaymentType </td>
+
+                    </tr>
+
+
+                    <tr>
+                        <td class="trc1">Company </td>
+                        <td><b> @Model.CompanyName </b></td>
+
+                    </tr>
+
+                    <tr>
+                        <td>City </td>
+                        <td>@Model.City</td>
+
+                    </tr>
+
+
+                    <tr>
+                        <td>State </td>
+                        <td>@Model.State</td>
+
+                    </tr>
+
+                    <tr>
+                        <td>Zip </td>
+                        <td>@Model.Zip</td>
+
+                    </tr>
+                    <tr>
+                        <td>Published </td>
+                        <td>@Model.Posteddate</td>
+
+                    </tr>
+
+
+                    <tr>
+                        <td>Job Description </td>
+                        <td>
+                            @Html.Raw(Model.Description)
+
+
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+                        <td>Other Instructions </td>
+                        <td>
+                            @Html.Raw(Model.OtherInstructions)
+
+
+
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>Jobs Post Link </td>
+                        <td>
+                            <a href='@Model.url'>
+                                @Model.url
+                            </a>
+
+
+                    </tr>
+
+                    <tr>
+                        <td>Status </td>
+                        <td>@Model.strStatus</td>
+
+
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <style>
+
+        .trc1 {
+             width:20%;
+             font:bolder;
+            
+        }
+    </style>

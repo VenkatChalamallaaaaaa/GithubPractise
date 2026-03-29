@@ -1,0 +1,170 @@
+﻿
+@model Jobs4AllApp.Models.Profile1
+@using Jobs4AllApp.Utilities;
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Job Seeker Register";
+}
+
+@*@{ Html.RenderPartial("_messages", "Account"); }*@
+
+@using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="j4aform">
+        @*<div class="panel-default">*@
+            <div class="table table-bordered alert-primary">
+                <div style="text-align:center"> <h2 class="text-center"><b>Profile </b></h2></div>
+            </div>
+
+        @*</div>*@
+
+        <div class="panel-body  j4aform-background">
+
+            @Html.ValidationSummary("", new { @class = "text-danger" })
+
+
+            <div class="form-group">
+                @Html.Label("Job Title  ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("Mobile No  ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("Current City  ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("State  ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("SelectedStateID", Model.StateList, new { @class = "ControlWidth form-control", @id = "StateId", data_placeholder = "Select State..." })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Zip  ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.MobilePhone, new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Availble For", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("JobType", Model.JobCategories, new { @class = "ControlWidth form-control", data_placeholder = "Select JobType..." })
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("Education Level", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+
+                    @Html.DropDownList("SelectedStateID", Model.EducationList, new { @class = "ControlWidth form-control", @id = "StateId", data_placeholder = "Select Education.." })
+
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Work Experience ", new { @class = "col-md-4 control-label" })
+                <div class="col-md-4">
+                    @Html.TextBoxFor(m => m.Duration, new { @class = "form-control", @min = "1", @max = "100", @step = "1", @type = "number" })
+                    @Html.ValidationMessageFor(model => model.Duration, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-4">
+                    @Html.DropDownList("DurationType", Model.DurationList, new { @class = "col-md-4 form-control", data_placeholder = "Select Duration" })
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.WorkAuthorization, new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("WorkAuthorization", Model.WorkAuthorizationList, new { @class = "col-md-4 form-control", data_placeholder = "Select JobType..." })
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                @Html.Label("Primary Skills", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextBoxFor(m => m.LastName, new { @class = "form-control" })
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                @Html.Label("Upload Resume", "Attach Resume", htmlAttributes: new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+
+                    @Html.TextBoxFor(model => model.files, "", new { @type = "file", @accept = ".doc, .docx, .txt, .pdf", @id = "Fileupload" })
+                    @Html.ValidationMessageFor(model => model.files, "", new { @class = "text-danger" })
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.Label("OR", htmlAttributes: new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.TextAreaFor(model => model.LastName, 5, 20, htmlAttributes: new { style = "width: 100%; max-width: 100%;" })
+
+                </div>
+            </div>
+
+            
+            <div class="form-group">
+                @Html.Label("Resume Status", new { @class = "col-md-4 control-label" })
+                <div class="col-md-8">
+                    @Html.DropDownList("SelStatus", Model.StatusList, new { @class = "form-control", data_placeholder = "Select State..." })
+
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <div class="panel-heading">
+                    <h2 class="panel-title   text-right"><input type="submit" value="Save" class="btn btn-primary btn-group-lg" /></h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+}
+
+<style>
+
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 700px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8
+    }
+</style>
+
+

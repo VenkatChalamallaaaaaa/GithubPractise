@@ -1,0 +1,72 @@
+﻿@using ItjobCafeApp.Models;
+
+
+    @{
+        ViewBag.Title = "CitizenUpdate";
+    }
+<div class="container">
+    <div class="panel-heading text-center"> <div class="alert-success"> <h2>Pending Citizen Update</h2> </div>   </div>
+
+    <div class="row header1">
+       
+
+        <div class="col-lg-2"> &nbsp;&nbsp;&nbsp; User Name </div>
+        <div class="col-lg-2"> @ViewBag.Username </div>
+        <div class="col-lg-2"> Upload Count </div>
+        <div class="col-lg-1"> @ViewBag.count </div>
+        <div class="col-lg-2"> Pending Count </div>
+        <div class="col-lg-1"> @ViewBag.count1 </div>
+
+    </div>
+
+        <div class="panel-body">
+
+            <table class="table table-bordered table-responsive table-hover">
+                <tr>
+                    <th>Sno </th>
+                    <th>Uploaded Date</th>
+                    <th>Email </th>
+                    <th>Options</th>
+
+                </tr>
+                @if (Model != null)
+                {
+                foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.sno</td>
+                        <td>@d.DateTime</td>
+                        <td>@d.EmailID</td>
+                        <td>
+                            <a href="/Home/CitizenUpdateDetail?sno=@d.sno" class="elements"><span>Update</span></a>
+                        </td>
+                    </tr>
+                }}
+            </table>
+        </div>
+    </div>
+
+<style>
+    .header1 {
+        font-size:large;
+        color:#0026ff;
+       margin-right:100px;
+     
+    }
+
+    .header2 {
+        margin-left:100px;
+        font-size: medium;
+        color: #0026ff;
+       
+        align-content:center;
+    }
+
+    .header3 {
+        margin-left: 100px;
+        font-size: medium;
+        color: #0026ff;
+        float:right
+    }
+
+</style>

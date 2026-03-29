@@ -1,0 +1,43 @@
+﻿@model Jobs4AllApp.Models.Jobs.JobDetail
+
+@{
+    ViewBag.Title = "search";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>search</h2>
+
+
+@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        <h4>JobDetail</h4>       
+       <input type="text" id="jobid" value=@Model.ID>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+<script>
+    window.onload = codeAddress;
+    var id = document.getElementById("jobid")
+    var url = "https://itjobcafe.com/jobprocess/getj6/" + '@Model.ID';
+    
+    function codeAddress() {
+        setTimeout(() => {
+            window.location.href = url;
+            console.log('timeout executed...')
+        }, 3000);
+    }
+
+</script>
+
+        
+   

@@ -1,0 +1,136 @@
+﻿@*@model IEnumerable<Jobs4AllApp.Models.PaymentManagement.TrasactionDetails>*@
+@model Jobs4AllApp.Models.PaymentManagement.TrasactionDetails
+
+@{
+    ViewBag.Title = "PaymentComplete";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Payment Confirmation</title>
+</head>
+<body>
+
+
+    <div class="container">
+
+        <div class="j4aform">
+            <div class="panel-default">
+                <div class="table table-bordered alert-primary">
+                    <div> <h2 class="text-center"><b>Payment Confirmation</b></h2></div>
+                </div>
+            </div>
+
+            <div class="panel-body j4aform-background">
+                <div class="col-lg-8 align-center">
+                    <div class="table align-right">
+                        <table class="align-right">
+                            <tr class="align-center">
+                               
+                                <td class="trc1"><b>Transaction Id</b></td>
+                                <td><span><b>:</b></span></td>                               
+                                <td>@Model.J4ATransactionID</td>
+                            </tr>
+                            <tr>
+                               
+                                <td class="trc1"><b>Job Url</b></td>
+                                <td><span><b>:</b></span></td>                                    
+                                <td><a href="@Model.JobPostedUrl">View Your Job</a></td>
+
+
+                            </tr>
+
+                            <tr>                                
+                                <td class="trc1"><b>Company Name</b></td>
+                                <td><span><b>:</b></span></td>                                
+                                <td>@Model.CompanyName</td>
+                            </tr>
+
+                            <tr>                                
+                                <td class="trc1"><b>Full Name</b></td>
+                                <td><span><b>:</b></span></td>                                
+                                <td>@Model.FullName</td>
+                            </tr>
+
+
+                            <tr>
+                               
+                                <td class="trc1"><b>Package Name </b></td>
+                                <td><span><b>:</b></span></td>                               
+                                <td>@Model.PackageTitle</td>
+                            </tr>
+
+
+                            <tr>                                
+                                <td class="trc1"><b>Amount Paid </b></td>
+                                <td><span><b>:</b></span></td>                                
+                                <td>@Model.EffectivePrice</td>
+                            </tr>
+
+                            <tr>                                
+                                <td class="trc1"><b>Job Posted On </b></td>
+                                <td><span><b>:</b></span></td>                                
+                                <td>@Model.JobPost</td>
+                            </tr>
+
+                            <tr>                                
+                                <td class="trc1"><b>Job Expiry On </b></td>
+                                <td><span><b>:</b></span></td>                                
+                                <td>@Model.JobExpiry<br /><br /></td>
+
+                            </tr>
+
+                            <tr class="col-lg-12 col-xs-12 text-right vcenter top30">
+                                @*<td align="right"><input type="submit" value="Dashboard" class="btn btn-primary btn-sm" /></td>*@
+                              @*<td>@Html.ActionLink("Dashboard", "EmployerDashboard", "JobPost")</td>*@
+                               <td ><input type="submit"  class="btn btn-primary btn-group-lg" value="Back to Dashboard" onclick="@("window.location.href='" + @Url.Action("EmployerDashboard", "JobPost",new { @BaseUserId = ""}) + "'");"/></td>
+
+
+</tr>
+
+
+                        </table>
+                      
+                    </div>
+                    </div>
+
+            </div>
+       
+        </div> 
+        </div> 
+</body>
+</html>
+
+<style>
+    .j4aform {
+        margin: 0px auto 0px auto;
+        width: 800px;
+    }
+
+    .j4header {
+        background-color: #f8f8f8;
+        color: #0094ff;
+        padding-bottom: 5px;
+    }
+
+    .j4aform-background {
+        background-color: #f8f8f8;
+    }
+
+    .redio {
+        margin: 2px;
+        width: 10px;
+        font: 500;
+    }
+
+    .mand {
+        font-size: 14px;
+        font-weight: bold;
+        color: red;
+        margin-left: 5px;
+    }
+</style>

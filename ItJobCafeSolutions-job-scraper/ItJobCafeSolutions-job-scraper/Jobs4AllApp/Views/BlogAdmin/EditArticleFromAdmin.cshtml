@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Jobs4AllApp.Models.Blogs.BlogModel>
+
+@{
+    ViewBag.Title = "EditArticleFromAdmin";
+    Layout = "~/Views/Shared/_BlogsLayoutPage.cshtml";
+}
+<div class="panel-default">
+    <div class="table-bordered alert-primary">
+        <div style="text-align:center"> <h3 class="text-center"><b>Articles List</b></h3></div>
+    </div>
+</div>
+
+<table class="table">
+    
+@foreach (var item in Model) {
+    <tr>     
+        <td>
+            @Html.DisplayFor(modelItem => item.Title)
+        </td>
+        
+        <td>
+            @Html.DisplayFor(modelItem => item.CreateDate)            
+            
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Insertedby)
+        </td>        
+        <td>
+            @*@Html.DisplayFor(modelItem => item.PostedDate)*@           
+        </td>
+        
+        <td>
+            @Html.ActionLink("Edit", "EditArticle", new {Bid=item.Sno}) |     
+            <a href="../Blog/ArticleDetails?title=@item.ModifiedTitle&Bid=@item.Sno" target="_blank"> <span>View</span> </a> |       
+            @*@Html.ActionLink("View", "Blog/ArticleDetails", new {Bid = item.Sno }) |*@
+            @Html.ActionLink("DeleteArticle", "DeleteArticle", new {  id=item.Sno })
+        </td>
+    </tr>
+}
+
+</table>

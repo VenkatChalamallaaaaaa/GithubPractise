@@ -1,0 +1,427 @@
+﻿
+@{
+    ViewBag.Title = "CpcReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ITJC-CPC Rerport  </title>
+    <script src="~/Scripts/angular.js"></script>
+
+</head>
+<body ng-app="Myapp" ng-controller="JobsLogCtl">
+
+    <div class="text-center"> <h2><span class="header">Day Wise CPC Report </span> </h2></div>
+
+    <hr />
+    <div class="container">
+
+        <div class="col-md-2">
+            <input type="button" value="Previous Date" class="btn" ng-click="GetPreviousDay()" />
+        </div>
+        <div class="col-md-2">
+            <input type="button" value="Current Date" class="btn" ng-click="GetCurrentDay()">
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control headerField" ng-model="SelectedDate">
+
+        </div>
+        <div class="col-md-2">
+            <select id="UserSelector" class="form-control drp" ng-model="SelectedSource" ng-change="GetFilter()">
+                <option value="ALL">ALL</option>
+                <option ng-repeat="job in jobslog | orderBy:'source1'" value="{{job.source1 }}">{{job.source1 }}</option>
+            </select>
+        </div>
+        <div class="col-md-1">
+            <input type="button" value="Search" class="btn" ng-click="GetSearchValues(SelectedDate)">
+        </div>
+        <div class="col-md-3">
+            <span class="TotalRevenue"> Projected($):    {{TotalRevenue| number:2 }} </span>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div ng-init="init()">
+            <table class="table table-striped glyphicon-text-width">
+
+                <tr ng-repeat="job in jobslog | unique:SelectedSource" class="table table-bordered">
+                    <td>
+                        <div class="header6">
+                            <b> <span class="header"> {{job.source1 }}</span>    </b>
+                        </div><br />
+
+                        <div class="container">
+
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <table class="tableflow2">
+                                        <tr class="bg12">
+                                            <th>
+                                                <span class="source"> CPC </span>
+                                            </th>
+                                            <th>
+                                                <span class="source"> Clicks# </span>
+                                            </th>
+                                            <th>
+                                                <span class="source"> Total </span>
+                                            </th>
+                                           
+                                            
+                                        </tr>
+
+
+                                        <tr ng-repeat="source in job.sourcelist" class="table-info">
+                                        
+                                            <td><span class="rev2"> {{source.cpc}} </span></td>
+                                            <td><span class="Exp2"> {{source.count}} </span></td>
+                                          
+                                          
+                                            <td><span class="Actual">{{source.total | currency : "$" : 0}}</span></td>
+                                        </tr>
+
+
+                                    </table>
+                                </div>
+                                <div class="col-lg-4">
+                                    <table class="tableflow2">
+                                        <tr>
+
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>Total Clicks </b>
+                                                </div>
+                                            </th>
+
+
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>Avg CPC </b>
+                                                </div>
+                                            </th>
+                                            <th>
+                                                <div class="col-md-1">
+                                                    <b>Projected Margin </b>
+                                                </div>
+                                            </th>
+                                            
+                                        </tr>
+
+
+                                        <tr>
+
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="rev2"> {{job.totalclicks}} </span>
+
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="rev2"> {{job.avgcpc}} </span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="col-lg-1">
+                                                    <span class="rev2"> {{job.margin}} </span>
+                                                </div>
+                                            </td>
+                                           
+                                        </tr>
+
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+                           
+
+                        </div>
+
+
+
+                    </td>
+
+                </tr>
+
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+<style>
+    .rtl {
+        direction: rtl;
+    }
+
+    .header {
+        font-size: 20px;
+        font-weight: 500;
+        color: #0e607a
+    }
+
+    .Exp1 {
+        color: #ff0000;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .Exp2 {
+        color: #ff0000;
+        font-size: 14px;
+        font-weight: 300;
+        float: left;
+    }
+
+    .rev1 {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .rev2 {
+        color: #4800ff;
+        font-size: 14px;
+        font-weight: 300;
+        float: left;
+    }
+
+    .margin {
+        color: #0e607a;
+        font-size: 16px;
+        font-weight: 400;
+    }
+
+
+    .margin1 {
+        color: darkred;
+        font-size: 16px;
+        font-weight: 500;
+        float: left;
+    }
+
+    .revtotal {
+        color: forestgreen;
+        font-size: 16px;
+        float: right;
+    }
+
+
+    .tableflow {
+        border-radius: 1px;
+        background: #f5e8e8;
+        padding: 20px;
+        width: 600px;
+        height: 100%;
+        font-size: 16px;
+        color: #000000;
+    }
+
+    .bg12 {
+        border-radius: 1px;
+        background: #f5e8e8;
+       
+        font-size: 12px;
+        color: #ff0000;
+    }
+
+    .tableflow2 {
+        border-radius: 1px;
+        background: #e6f1e8;
+        padding: 10px;
+        width: 90%;
+    }
+
+    .tableflow1 {
+        border-radius: 1px;
+        background: #ffd800;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .tableflow3 {
+        border-radius: 1px;
+        background: #fbefae;
+        padding: 10px;
+        width: 100%;
+    }
+
+    .inbound {
+        color: #4800ff;
+        font-size: 16px;
+    }
+
+    .header6 {
+        text-align: center;
+        background-color: #e1dee9;
+        font-size: 20px;
+        font-weight: 500;
+        color: #ff6a00
+    }
+
+    .btn {
+        width: 140px;
+        background-color: #0094ff;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .TotalRevenue {
+        font-size: 18px;
+        font-weight: 500;
+        color: #0094ff;
+        float: right;
+    }
+
+    .revene {
+        float: right;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .revene2 {
+        float: left;
+        color: #0094ff;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .source {
+        float: left;
+        color: darkred;
+        font-size: 15px;
+        font-weight: 500;
+        width: 80px;
+    }
+
+    .Actual {
+        float: left;
+        color: forestgreen;
+        font-size: 16px;
+        font-weight: 600
+    }
+
+    .Actual1 {
+        float: right;
+        color: #ff6a00;
+        font-size: 16px;
+        font-weight: 500
+    }
+</style>
+<script>
+
+    var app = angular.module("Myapp", []);
+    app.controller("JobsLogCtl", function ($scope, $http, $timeout) {
+
+
+        $scope.GetPreviousDay = function () {
+
+            var date = new Date();
+            var val = (date.getMonth() + 1) + "/" + (date.getDate() - 1) + "/" + date.getFullYear();
+            $scope.SelectedDate = val;
+            var jobsLog1 = $http.get("/Home/GetPreviousCpcClicksDetails");
+            jobsLog1.then(function (jobs) {
+                $scope.jobslog = jobs.data;
+                var total = 0.0;
+                angular.forEach($scope.jobslog, function (value, key) {
+                    total = total + value.TotalRevenue;
+                });
+
+                $scope.TotalRevenue = total;
+                var correction = (total * 10) / 100;
+                $scope.MinRevenue = total - correction;
+                $scope.MaxRevenue = total + correction;
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+        $scope.GetCurrentDay = function () {
+            var date = new Date();
+            var val = (date.getMonth() + 1 + "/" + date.getDate() + "/" + date.getFullYear());
+            $scope.SelectedDate = val;
+
+            var jobsLog1 = $http.get("/Home/GetCurrentCpcDetails");
+            jobsLog1.then(function (jobs) {
+                $scope.jobslog = jobs.data;
+                
+
+
+
+            }, function () {
+                alert('Data not found');
+            });
+
+        }
+
+    function GetSearchValues(day) {
+
+        var jobsLog1 = $http.get("/Home/GetCurrentcpcSearchDetails?day=" + day);
+        jobsLog1.then(function (jobs) {
+            $scope.jobslog = jobs.data;
+            var total = 0.0;
+            angular.forEach($scope.jobslog, function (value, key) {
+                total = total + value.TotalRevenue;
+            });
+            $scope.TotalRevenue = total;
+            var correction = (total * 10) / 100;
+            $scope.MinRevenue = total - correction;
+            $scope.MaxRevenue = total + correction;
+
+        }, function () {
+            alert('Data not found');
+        });
+
+    }
+
+    $scope.GetSearchValues = function (value) {
+        GetSearchValues(value);
+    }
+    });
+
+    app.filter('unique', function () {
+        return function (arr, targetField) {
+
+            var values = [],
+                i,
+                l = arr.length,
+                results = [],
+                obj;
+
+            // Iterate over all objects in the array
+            // and collect all unique values
+            for (i = 0; i < arr.length; i++) {
+                obj = arr[i];
+
+                if (targetField == "ALL" || targetField === undefined) {
+                    results.push(obj);
+                }
+                else
+                    if (obj['JobBoard'] == targetField) {
+
+                        unique = true;
+                        if (unique) {
+                            results.push(obj);
+                        }
+                    }
+                //results.push(obj);
+            }
+            return results;
+        };
+    });
+
+</script>
+
